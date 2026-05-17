@@ -1,0 +1,1445 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SGI Pro — Sistema de Gestão Imobiliária</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0A1628;--navy-2:#0F1E3C;--navy-3:#1A2F50;
+  --gold:#F59E0B;--gold-2:#FCD34D;
+  --white:#FFFFFF;--slate:#8899AA;--slate-2:#B8C8D8;
+  --green:#10B981;--red:#EF4444;--blue:#3B82F6;--purple:#8B5CF6;
+  --border:rgba(255,255,255,0.07);--radius:16px;--shadow:0 24px 48px rgba(0,0,0,0.4);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--navy);color:var(--white);min-height:100vh;overflow-x:hidden;}
+::-webkit-scrollbar{width:6px;}::-webkit-scrollbar-track{background:var(--navy-2);}::-webkit-scrollbar-thumb{background:var(--navy-3);border-radius:3px;}
+
+/* ── SCREENS ── */
+.screen{display:none;min-height:100vh;}
+.screen.active{display:block;}
+
+/* ══════════════════════════════
+   TELA 1 — PÁGINA DE VENDAS
+══════════════════════════════ */
+#screen-sales{background:var(--navy);}
+
+.sales-nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  padding:0 40px;height:72px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,22,40,0.95);backdrop-filter:blur(12px);
+  border-bottom:1px solid var(--border);
+}
+.sales-logo{display:flex;align-items:center;gap:14px;}
+.logo-box{width:40px;height:40px;background:var(--gold);border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.logo-box span{font-family:'Bebas Neue',sans-serif;font-size:13px;color:var(--navy);line-height:1;letter-spacing:1px;}
+.logo-box span:last-child{font-size:8px;letter-spacing:2px;}
+.logo-name{font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:3px;}
+.logo-sub{font-size:10px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;}
+.nav-btns{display:flex;gap:12px;align-items:center;}
+.btn-login-nav{background:transparent;border:1.5px solid var(--border);color:var(--slate-2);padding:8px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-login-nav:hover{border-color:var(--gold);color:var(--gold);}
+.btn-comprar-nav{background:var(--gold);color:var(--navy);border:none;padding:8px 20px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-comprar-nav:hover{background:var(--gold-2);}
+
+/* HERO */
+.hero{padding:160px 40px 100px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;background:radial-gradient(ellipse at 50% 0%, rgba(245,158,11,0.08) 0%, transparent 70%);pointer-events:none;}
+.hero-eyebrow{display:inline-block;background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.2);color:var(--gold);font-size:11px;font-weight:600;letter-spacing:3px;text-transform:uppercase;padding:6px 16px;border-radius:20px;margin-bottom:24px;}
+.hero h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(48px,8vw,96px);letter-spacing:4px;line-height:1;margin-bottom:16px;}
+.hero h1 span{color:var(--gold);}
+.hero-sub{font-size:18px;color:var(--slate-2);max-width:560px;margin:0 auto 40px;line-height:1.6;}
+.hero-btns{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;}
+.btn-cta{background:var(--gold);color:var(--navy);border:none;padding:16px 40px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;cursor:pointer;transition:all .25s;letter-spacing:0.5px;}
+.btn-cta:hover{background:var(--gold-2);transform:translateY(-2px);box-shadow:0 12px 32px rgba(245,158,11,0.3);}
+.btn-cta-outline{background:transparent;color:var(--white);border:1.5px solid var(--border);padding:16px 40px;border-radius:12px;font-family:'DM Sans',sans-serif;font-size:16px;font-weight:500;cursor:pointer;transition:all .25s;}
+.btn-cta-outline:hover{border-color:var(--white);}
+
+/* FEATURES */
+.features{padding:100px 40px;max-width:1100px;margin:0 auto;}
+.features-title{text-align:center;margin-bottom:60px;}
+.features-title h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:3px;margin-bottom:12px;}
+.features-title p{color:var(--slate);font-size:15px;}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;}
+.feature-card{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);padding:32px;transition:all .25s;position:relative;overflow:hidden;}
+.feature-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s;transform-origin:left;}
+.feature-card:hover{transform:translateY(-4px);border-color:rgba(245,158,11,.2);}
+.feature-card:hover::before{transform:scaleX(1);}
+.feature-icon{width:48px;height:48px;background:rgba(245,158,11,.1);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:20px;}
+.feature-icon svg{width:24px;height:24px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.feature-card h3{font-size:17px;font-weight:700;margin-bottom:8px;}
+.feature-card p{font-size:13px;color:var(--slate);line-height:1.6;}
+
+/* PLANOS */
+.pricing{padding:100px 40px;background:var(--navy-2);border-top:1px solid var(--border);border-bottom:1px solid var(--border);}
+.pricing-inner{max-width:900px;margin:0 auto;}
+.pricing-title{text-align:center;margin-bottom:60px;}
+.pricing-title h2{font-family:'Bebas Neue',sans-serif;font-size:48px;letter-spacing:3px;margin-bottom:12px;}
+.pricing-title p{color:var(--slate);}
+.pricing-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.plan-card{background:var(--navy);border:1px solid var(--border);border-radius:var(--radius);padding:40px;position:relative;}
+.plan-card.featured{border-color:var(--gold);background:linear-gradient(135deg,var(--navy) 0%,rgba(245,158,11,0.05) 100%);}
+.plan-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--navy);font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:4px 16px;border-radius:20px;white-space:nowrap;}
+.plan-name{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;margin-bottom:8px;}
+.plan-desc{font-size:13px;color:var(--slate);margin-bottom:24px;line-height:1.5;}
+.plan-price{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:1px;line-height:1;margin-bottom:4px;}
+.plan-price span{font-size:20px;color:var(--slate);}
+.plan-period{font-size:12px;color:var(--slate);margin-bottom:32px;}
+.plan-features{list-style:none;margin-bottom:32px;}
+.plan-features li{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--slate-2);padding:8px 0;border-bottom:1px solid var(--border);}
+.plan-features li:last-child{border-bottom:none;}
+.plan-features li::before{content:'✓';color:var(--green);font-weight:700;flex-shrink:0;}
+.btn-plan{width:100%;padding:14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-plan-gold{background:var(--gold);color:var(--navy);border:none;}
+.btn-plan-gold:hover{background:var(--gold-2);}
+.btn-plan-outline{background:transparent;color:var(--white);border:1.5px solid var(--border);}
+.btn-plan-outline:hover{border-color:var(--white);}
+
+/* FOOTER SALES */
+.sales-footer{padding:40px;text-align:center;border-top:1px solid var(--border);}
+.sales-footer p{font-size:12px;color:var(--slate);}
+
+/* ══════════════════════════════
+   TELA 2 — LOGIN / CADASTRO
+══════════════════════════════ */
+#screen-auth{background:var(--navy);padding:20px;}
+.auth-box{background:var(--navy-2);border:1px solid var(--border);border-radius:20px;padding:40px;width:100%;max-width:420px;}
+.auth-logo{text-align:center;margin-bottom:32px;}
+.auth-logo .logo-box{margin:0 auto 12px;}
+.auth-title{font-family:'Bebas Neue',sans-serif;font-size:28px;letter-spacing:2px;text-align:center;margin-bottom:4px;}
+.auth-sub{font-size:13px;color:var(--slate);text-align:center;margin-bottom:32px;}
+.auth-tabs{display:flex;background:var(--navy-3);border-radius:10px;padding:4px;margin-bottom:28px;}
+.auth-tab{flex:1;padding:10px;border-radius:8px;border:none;background:transparent;color:var(--slate);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.auth-tab.active{background:var(--navy-2);color:var(--white);border:1px solid var(--border);}
+.auth-form{display:none;}
+.auth-form.active{display:block;}
+.auth-input-group{margin-bottom:16px;}
+.auth-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:6px;}
+.auth-input{width:100%;background:var(--navy-3);border:1px solid var(--border);border-radius:10px;padding:12px 16px;font-family:'DM Sans',sans-serif;font-size:14px;color:var(--white);outline:none;transition:border-color .2s;}
+.auth-input:focus{border-color:var(--gold);}
+.auth-input::placeholder{color:var(--slate);}
+.btn-auth{width:100%;background:var(--gold);color:var(--navy);border:none;padding:14px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:700;cursor:pointer;transition:all .2s;margin-top:8px;}
+.btn-auth:hover{background:var(--gold-2);}
+.auth-back{display:block;text-align:center;margin-top:20px;font-size:12px;color:var(--slate);cursor:pointer;}
+.auth-back:hover{color:var(--gold);}
+.auth-msg{font-size:12px;padding:10px 14px;border-radius:8px;margin-bottom:16px;display:none;}
+.auth-msg.error{background:rgba(239,68,68,.1);color:var(--red);border:1px solid rgba(239,68,68,.2);display:block;}
+.auth-msg.success{background:rgba(16,185,129,.1);color:var(--green);border:1px solid rgba(16,185,129,.2);display:block;}
+
+/* ══════════════════════════════
+   TELA 3 — PLATAFORMA
+══════════════════════════════ */
+#screen-app{display:none;}
+#screen-app.active{display:flex;min-height:100vh;}
+
+/* SIDEBAR */
+.sidebar{position:fixed;left:0;top:0;bottom:0;width:72px;background:var(--navy-2);border-right:1px solid var(--border);display:flex;flex-direction:column;align-items:center;padding:20px 0;z-index:200;gap:6px;}
+.sidebar-logo{width:42px;height:42px;background:var(--gold);border-radius:12px;display:flex;align-items:center;justify-content:center;flex-direction:column;margin-bottom:14px;flex-shrink:0;cursor:pointer;}
+.sidebar-logo span{font-family:'Bebas Neue',sans-serif;font-size:14px;color:var(--navy);line-height:1;letter-spacing:1px;}
+.sidebar-logo span:last-child{font-size:9px;letter-spacing:2px;}
+.nav-item{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .2s;position:relative;border:1px solid transparent;}
+.nav-item svg{width:20px;height:20px;stroke:var(--slate);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;transition:stroke .2s;}
+.nav-item:hover{background:var(--navy-3);border-color:var(--border);}
+.nav-item:hover svg{stroke:var(--white);}
+.nav-item.active{background:rgba(245,158,11,.15);border-color:rgba(245,158,11,.3);}
+.nav-item.active svg{stroke:var(--gold);}
+.nav-tooltip{position:absolute;left:60px;background:var(--navy-3);color:var(--white);font-size:12px;font-weight:500;padding:6px 12px;border-radius:8px;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s;border:1px solid var(--border);z-index:300;}
+.nav-item:hover .nav-tooltip{opacity:1;}
+.sidebar-divider{width:32px;height:1px;background:var(--border);margin:4px 0;}
+.nav-logout{width:48px;height:48px;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;margin-top:auto;border:1px solid transparent;transition:all .2s;}
+.nav-logout svg{width:20px;height:20px;stroke:var(--slate);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.nav-logout:hover{background:rgba(239,68,68,.1);border-color:rgba(239,68,68,.2);}
+.nav-logout:hover svg{stroke:var(--red);}
+
+/* MAIN */
+.main{margin-left:72px;flex:1;display:flex;flex-direction:column;min-height:100vh;}
+.topbar{height:64px;background:var(--navy-2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 32px;gap:16px;position:sticky;top:0;z-index:100;}
+.topbar-title{font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:2px;}
+.topbar-sub{font-size:12px;color:var(--slate);margin-left:4px;}
+.topbar-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+.topbar-user{font-size:12px;color:var(--gold);font-weight:600;}
+.badge-version{font-size:10px;font-weight:600;letter-spacing:2px;color:var(--gold);background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.2);padding:4px 10px;border-radius:20px;}
+
+/* PAGES */
+.page{display:none;padding:32px;animation:fadeIn .3s ease;}
+.page.active{display:block;}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+
+/* SECTION */
+.section-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px;flex-wrap:wrap;gap:12px;}
+.section-title{font-family:'Bebas Neue',sans-serif;font-size:32px;letter-spacing:2px;line-height:1;}
+.section-desc{font-size:13px;color:var(--slate);margin-top:4px;}
+
+/* CARDS */
+.cards-4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px;}
+.cards-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:28px;}
+.stat-card{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);padding:24px;position:relative;overflow:hidden;transition:border-color .2s,transform .2s;}
+.stat-card:hover{border-color:rgba(245,158,11,.3);transform:translateY(-2px);}
+.stat-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent,var(--gold));opacity:.6;}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:12px;}
+.stat-value{font-family:'Bebas Neue',sans-serif;font-size:42px;letter-spacing:1px;line-height:1;}
+.stat-sub{font-size:12px;color:var(--slate);margin-top:6px;}
+
+/* TABLE */
+.table-wrap{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:28px;}
+.table-head{padding:20px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;}
+.table-title{font-size:14px;font-weight:600;}
+table{width:100%;border-collapse:collapse;}
+th{padding:12px 20px;text-align:left;font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);background:rgba(255,255,255,.02);border-bottom:1px solid var(--border);}
+td{padding:13px 20px;font-size:13px;color:var(--slate-2);border-bottom:1px solid var(--border);}
+tr:last-child td{border-bottom:none;}
+tr:hover td{background:rgba(255,255,255,.02);}
+td.clickable{cursor:pointer;color:var(--gold);font-weight:500;}
+td.clickable:hover{text-decoration:underline;}
+.td-actions{display:flex;gap:8px;align-items:center;}
+.btn-edit{background:rgba(59,130,246,.1);color:var(--blue);border:none;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-edit:hover{background:rgba(59,130,246,.2);}
+.btn-delete{background:rgba(239,68,68,.1);color:var(--red);border:none;padding:5px 12px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;}
+.btn-delete:hover{background:rgba(239,68,68,.2);}
+
+/* BUTTONS */
+.btn-add{background:var(--gold);color:var(--navy);border:none;padding:8px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:700;cursor:pointer;transition:all .2s;}
+.btn-add:hover{background:var(--gold-2);transform:translateY(-1px);}
+.btn-outline{background:transparent;color:var(--slate);border:1px solid var(--border);padding:8px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:500;cursor:pointer;transition:all .2s;}
+.btn-outline:hover{border-color:var(--slate-2);color:var(--white);}
+.btn-back{background:transparent;color:var(--gold);border:1px solid rgba(245,158,11,.3);padding:8px 16px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:12px;font-weight:600;cursor:pointer;transition:all .2s;display:flex;align-items:center;gap:6px;}
+.btn-back:hover{background:rgba(245,158,11,.1);}
+
+/* STATUS */
+.status{display:inline-block;font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:4px 10px;border-radius:20px;}
+.s-green{background:rgba(16,185,129,.15);color:var(--green);}
+.s-gold{background:rgba(245,158,11,.15);color:var(--gold);}
+.s-blue{background:rgba(59,130,246,.15);color:var(--blue);}
+.s-red{background:rgba(239,68,68,.15);color:var(--red);}
+.s-slate{background:rgba(136,153,170,.15);color:var(--slate-2);}
+.s-purple{background:rgba(139,92,246,.15);color:var(--purple);}
+.s-orange{background:rgba(249,115,22,.15);color:#F97316;}
+
+/* HOME */
+.home-hero{background:linear-gradient(135deg,var(--navy-2) 0%,var(--navy-3) 100%);border:1px solid var(--border);border-radius:var(--radius);padding:40px;margin-bottom:28px;position:relative;overflow:hidden;}
+.home-hero::after{content:'SGI';position:absolute;right:-20px;bottom:-40px;font-family:'Bebas Neue',sans-serif;font-size:180px;color:rgba(255,255,255,.03);line-height:1;pointer-events:none;}
+.home-hero h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(28px,5vw,48px);letter-spacing:3px;margin-bottom:8px;}
+.home-hero p{font-size:14px;color:var(--slate);max-width:480px;line-height:1.6;}
+.gold-line{width:60px;height:3px;background:var(--gold);border-radius:2px;margin-bottom:16px;}
+.nav-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px;}
+.nav-card{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);padding:28px 24px;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:14px;}
+.nav-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transition:transform .25s;transform-origin:left;}
+.nav-card:hover{transform:translateY(-4px);border-color:rgba(245,158,11,.2);box-shadow:var(--shadow);}
+.nav-card:hover::after{transform:scaleX(1);}
+.nav-card-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;background:rgba(245,158,11,.1);}
+.nav-card-icon svg{width:26px;height:26px;stroke:var(--gold);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;}
+.nav-card-name{font-size:16px;font-weight:700;}
+.nav-card-desc{font-size:12px;color:var(--slate);margin-top:-8px;line-height:1.5;}
+
+/* DETAIL */
+.detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:24px;}
+.detail-item{background:var(--navy-2);border:1px solid var(--border);border-radius:12px;padding:16px;}
+.detail-item-label{font-size:10px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--slate);margin-bottom:6px;}
+.detail-item-val{font-size:14px;font-weight:600;}
+
+/* TABS */
+.tabs{display:flex;gap:4px;margin-bottom:24px;background:var(--navy-2);border:1px solid var(--border);border-radius:12px;padding:4px;}
+.tab-btn{flex:1;padding:10px;border-radius:8px;border:none;background:transparent;color:var(--slate);font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;}
+.tab-btn.active{background:var(--navy-3);color:var(--white);border:1px solid var(--border);}
+.tab-content{display:none;}
+.tab-content.active{display:block;}
+
+/* DOCS */
+.doc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;}
+.doc-card{background:var(--navy-2);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;}
+.doc-card-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--slate);}
+.doc-upload{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--navy-3);border:1.5px dashed var(--border);border-radius:8px;padding:10px;cursor:pointer;font-size:12px;color:var(--slate);text-align:center;transition:all .2s;}
+.doc-upload:hover{border-color:var(--gold);color:var(--gold);}
+.doc-upload input{display:none;}
+.doc-remove{font-size:10px;color:var(--red);cursor:pointer;}
+.doc-img{width:100%;height:70px;object-fit:cover;border-radius:6px;cursor:pointer;}
+
+/* CHECKLIST */
+.ck-section{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;margin-bottom:16px;}
+.ck-header{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;}
+.ck-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;}
+.ck-title{font-size:14px;font-weight:700;}
+.ck-progress{margin-left:auto;font-size:11px;color:var(--slate);}
+.ck-item{display:flex;align-items:center;gap:14px;padding:13px 24px;border-bottom:1px solid var(--border);cursor:pointer;transition:background .15s;}
+.ck-item:last-child{border-bottom:none;}
+.ck-item:hover{background:rgba(255,255,255,.02);}
+.ck-box{width:20px;height:20px;border-radius:6px;border:1.5px solid var(--border);display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .15s;}
+.ck-box.checked{background:var(--green);border-color:var(--green);}
+.ck-box.checked::after{content:'✓';font-size:11px;color:white;font-weight:700;}
+.ck-text{font-size:13px;color:var(--slate-2);}
+.ck-item.done .ck-text{color:var(--slate);text-decoration:line-through;}
+
+/* FINANCEIRO */
+.fin-split{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:28px;}
+.fin-block{background:var(--navy-2);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;}
+.fin-block-head{padding:16px 24px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;}
+.fin-dot{width:8px;height:8px;border-radius:50%;}
+.fin-block-title{font-size:13px;font-weight:700;}
+.fin-row{display:flex;align-items:center;padding:12px 24px;border-bottom:1px solid var(--border);gap:12px;}
+.fin-row:last-child{border-bottom:none;}
+.fin-row-label{font-size:13px;color:var(--slate-2);flex:1;}
+.fin-row-val{font-family:'DM Mono',monospace;font-size:13px;font-weight:500;}
+.fin-row-val.green{color:var(--green);}
+.fin-row-val.red{color:var(--red);}
+.fin-row-actions{display:flex;gap:6px;}
+.saldo-card{background:linear-gradient(135deg,rgba(16,185,129,.15),rgba(16,185,129,.05));border:1px solid rgba(16,185,129,.2);border-radius:var(--radius);padding:32px;text-align:center;margin-bottom:28px;}
+.saldo-label{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--green);margin-bottom:12px;}
+.saldo-value{font-family:'Bebas Neue',sans-serif;font-size:56px;letter-spacing:2px;}
+.saldo-sub{font-size:12px;color:var(--slate);margin-top:6px;}
+
+/* MODAL */
+.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(4px);z-index:500;display:none;align-items:center;justify-content:center;padding:20px;}
+.modal-overlay.open{display:flex;}
+.modal{background:var(--navy-2);border:1px solid var(--border);border-radius:20px;padding:32px;width:100%;max-width:620px;max-height:90vh;overflow-y:auto;animation:fadeIn .2s ease;}
+.modal-title{font-family:'Bebas Neue',sans-serif;font-size:26px;letter-spacing:2px;margin-bottom:4px;}
+.modal-sub{font-size:12px;color:var(--slate);margin-bottom:24px;}
+.modal-footer{display:flex;gap:12px;margin-top:24px;justify-content:flex-end;}
+.btn-cancel{background:transparent;border:1px solid var(--border);color:var(--slate);padding:10px 20px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;}
+.btn-cancel:hover{border-color:var(--slate);color:var(--white);}
+.btn-save{background:var(--gold);color:var(--navy);border:none;padding:10px 24px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-save:hover{background:var(--gold-2);}
+
+/* FORM */
+.input-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.input-group{display:flex;flex-direction:column;gap:6px;}
+.input-label{font-size:11px;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:var(--slate);}
+.input-field{background:var(--navy-3);border:1px solid var(--border);border-radius:10px;padding:11px 14px;font-family:'DM Sans',sans-serif;font-size:13px;color:var(--white);outline:none;transition:border-color .2s;width:100%;}
+.input-field:focus{border-color:var(--gold);}
+.input-field::placeholder{color:var(--slate);}
+.input-field option{background:var(--navy-2);}
+.span-2{grid-column:span 2;}
+.modal-section{font-size:10px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold);padding:12px 0 8px;border-top:1px solid var(--border);margin-top:8px;}
+
+/* CONFIRM MODAL */
+.confirm-modal{background:var(--navy-2);border:1px solid rgba(239,68,68,.3);border-radius:16px;padding:28px;width:100%;max-width:380px;text-align:center;}
+.confirm-title{font-size:18px;font-weight:700;margin-bottom:8px;}
+.confirm-sub{font-size:13px;color:var(--slate);margin-bottom:24px;}
+.confirm-btns{display:flex;gap:12px;justify-content:center;}
+.btn-confirm-delete{background:var(--red);color:var(--white);border:none;padding:10px 24px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;font-weight:700;cursor:pointer;}
+.btn-confirm-cancel{background:transparent;border:1px solid var(--border);color:var(--slate);padding:10px 20px;border-radius:10px;font-family:'DM Sans',sans-serif;font-size:13px;cursor:pointer;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .sidebar{width:56px;}.main{margin-left:56px;}
+  .cards-4{grid-template-columns:repeat(2,1fr);}
+  .nav-cards{grid-template-columns:repeat(2,1fr);}
+  .fin-split{grid-template-columns:1fr;}
+  .detail-grid{grid-template-columns:repeat(2,1fr);}
+  .features-grid{grid-template-columns:repeat(2,1fr);}
+  .pricing-grid{grid-template-columns:1fr;}
+}
+@media(max-width:600px){
+  .sales-nav{padding:0 20px;}
+  .hero{padding:120px 20px 80px;}
+  .features,.pricing{padding:60px 20px;}
+  .page{padding:20px 16px;}
+  .cards-4,.cards-3,.nav-cards{grid-template-columns:1fr;}
+  .input-grid{grid-template-columns:1fr;}
+  .span-2{grid-column:span 1;}
+  .detail-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- ══════════════════════════════
+     TELA 1 — PÁGINA DE VENDAS
+══════════════════════════════ -->
+<div id="screen-sales" class="screen active">
+  <nav class="sales-nav">
+    <div class="sales-logo">
+      <div class="logo-box"><span>SGI</span><span>PRO</span></div>
+      <div><div class="logo-name">SGI PRO</div><div class="logo-sub">Gestão Imobiliária</div></div>
+    </div>
+    <div class="nav-btns">
+      <button class="btn-login-nav" onclick="showScreen('auth')">Entrar</button>
+      <button class="btn-comprar-nav" onclick="document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})">Ver Planos</button>
+    </div>
+  </nav>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Sistema completo para corretores</div>
+    <h1>GERENCIE TUDO<br><span>EM UM SÓ LUGAR</span></h1>
+    <p class="hero-sub">Clientes, imóveis, vendas, aluguéis e documentos organizados na palma da sua mão — no celular ou computador.</p>
+    <div class="hero-btns">
+      <button class="btn-cta" onclick="document.getElementById('pricing-section').scrollIntoView({behavior:'smooth'})">Quero começar agora</button>
+      <button class="btn-cta-outline" onclick="showScreen('auth')">Já tenho acesso</button>
+    </div>
+  </div>
+
+  <div class="features">
+    <div class="features-title">
+      <h2>TUDO QUE O CORRETOR PRECISA</h2>
+      <p>Desenvolvido por quem conhece o mercado imobiliário de verdade</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></div>
+        <h3>Gestão de Clientes</h3>
+        <p>Controle compradores, vendedores e locatários com follow-up automático. Nunca perca um lead.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+        <h3>Portfólio de Imóveis</h3>
+        <p>Cadastro completo com mais de 40 características — metragem, face solar, lazer, condomínio e muito mais.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></div>
+        <h3>Checklists de Documentação</h3>
+        <p>Listas completas para venda à vista, financiamento e FGTS. Cada imóvel com seus documentos vinculados.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+        <h3>Controle de Vendas</h3>
+        <p>Acompanhe cada venda do sinal à escritura. Comissão calculada automaticamente.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <h3>Gestão de Aluguéis</h3>
+        <p>Contratos completos com dados do inquilino, fiador, SPC/Serasa e anexo de documentos.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div>
+        <h3>Controle Financeiro</h3>
+        <p>Entradas, saídas e saldo do mês. Visualize suas comissões recebidas e pendentes no dashboard.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="pricing" id="pricing-section">
+    <div class="pricing-inner">
+      <div class="pricing-title">
+        <h2>ESCOLHA SEU PLANO</h2>
+        <p>Pagamento único — sem mensalidade, sem surpresa</p>
+      </div>
+      <div class="pricing-grid">
+        <div class="plan-card">
+          <div class="plan-name">Plano Básico</div>
+          <div class="plan-desc">Para o corretor autônomo que quer organizar tudo em um só lugar</div>
+          <div class="plan-price">R$<span> </span>55</div>
+          <div class="plan-period">pagamento único • acesso vitalício</div>
+          <ul class="plan-features">
+            <li>Gestão completa de clientes</li>
+            <li>Portfólio de imóveis</li>
+            <li>Controle de vendas e aluguéis</li>
+            <li>Checklists de documentação</li>
+            <li>Controle financeiro</li>
+            <li>Anexo de documentos</li>
+            <li>1 usuário</li>
+          </ul>
+          <a href="https://pay.kiwify.com.br/LJVEIEK" target="_blank" rel="noopener" class="btn-plan btn-plan-outline" style="display:block;text-align:center;text-decoration:none;">Comprar agora</a>
+        </div>
+        <div class="plan-card featured">
+          <div class="plan-badge">Mais vendido</div>
+          <div class="plan-name">Plano Premium</div>
+          <div class="plan-desc">Para imobiliárias que querem controlar todos os corretores em um painel</div>
+          <div class="plan-price">R$<span> </span>850</div>
+          <div class="plan-period">pagamento único • acesso vitalício</div>
+          <ul class="plan-features">
+            <li>Tudo do Plano Básico</li>
+            <li>Múltiplos usuários</li>
+            <li>Dashboard da imobiliária</li>
+            <li>Relatório por corretor</li>
+            <li>Suporte prioritário</li>
+            <li>Atualizações inclusas</li>
+            <li>Até 20 corretores</li>
+          </ul>
+          <a href="https://pay.kiwify.com.br/pIJ9aOX" target="_blank" rel="noopener" class="btn-plan btn-plan-gold" style="display:block;text-align:center;text-decoration:none;">Comprar agora</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="sales-footer">
+    <p>© 2025 SGI Pro — Sistema de Gestão Imobiliária • Todos os direitos reservados</p>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     TELA 2 — LOGIN / CADASTRO
+══════════════════════════════ -->
+<div id="screen-auth" class="screen">
+  <div style="display:flex;align-items:center;justify-content:center;min-height:100vh;padding:20px;">
+    <div class="auth-box">
+      <div class="auth-logo">
+        <div class="logo-box" style="margin:0 auto 12px;width:48px;height:48px;"><span style="font-size:16px">SGI</span><span style="font-size:10px">PRO</span></div>
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:22px;letter-spacing:3px;text-align:center;">SGI PRO</div>
+        <div style="font-size:11px;color:var(--gold);letter-spacing:2px;text-transform:uppercase;text-align:center;margin-top:2px;">Sistema de Gestão Imobiliária</div>
+      </div>
+
+      <div class="auth-tabs" style="margin-top:24px;">
+        <button class="auth-tab active" onclick="switchAuthTab('login')">Entrar</button>
+        <button class="auth-tab" onclick="switchAuthTab('cadastro')">Criar conta</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="auth-form active" id="form-login">
+        <div id="msg-login" class="auth-msg"></div>
+        <div class="auth-input-group">
+          <label class="auth-label">E-mail</label>
+          <input class="auth-input" id="login-email" type="email" placeholder="seu@email.com">
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-label">Senha</label>
+          <input class="auth-input" id="login-senha" type="password" placeholder="••••••••">
+        </div>
+        <button class="btn-auth" onclick="fazerLogin()">Entrar na plataforma</button>
+      </div>
+
+      <!-- CADASTRO -->
+      <div class="auth-form" id="form-cadastro">
+        <div id="msg-cadastro" class="auth-msg"></div>
+        <div class="auth-input-group">
+          <label class="auth-label">Nome completo</label>
+          <input class="auth-input" id="cad-nome" placeholder="Seu nome">
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-label">E-mail</label>
+          <input class="auth-input" id="cad-email" type="email" placeholder="seu@email.com">
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-label">Senha</label>
+          <input class="auth-input" id="cad-senha" type="password" placeholder="Mínimo 6 caracteres">
+        </div>
+        <div class="auth-input-group">
+          <label class="auth-label">Código de acesso</label>
+          <input class="auth-input" id="cad-codigo" placeholder="Código recebido após a compra">
+        </div>
+        <button class="btn-auth" onclick="fazerCadastro()">Criar minha conta</button>
+      </div>
+
+      <span class="auth-back" onclick="showScreen('sales')">← Voltar para o início</span>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════
+     TELA 3 — PLATAFORMA
+══════════════════════════════ -->
+<div id="screen-app" class="screen">
+  <nav class="sidebar">
+    <div class="sidebar-logo" onclick="showPage('home')"><span>SGI</span><span>PRO</span></div>
+    <div class="nav-item active" onclick="showPage('home')"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg><div class="nav-tooltip">Início</div></div>
+    <div class="nav-item" onclick="showPage('dashboard')"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg><div class="nav-tooltip">Dashboard</div></div>
+    <div class="sidebar-divider"></div>
+    <div class="nav-item" onclick="showPage('clientes')"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/></svg><div class="nav-tooltip">Clientes</div></div>
+    <div class="nav-item" onclick="showPage('imoveis')"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg><div class="nav-tooltip">Imóveis</div></div>
+    <div class="nav-item" onclick="showPage('vendas')"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg><div class="nav-tooltip">Vendas</div></div>
+    <div class="nav-item" onclick="showPage('aluguel')"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><div class="nav-tooltip">Aluguel</div></div>
+    <div class="sidebar-divider"></div>
+    <div class="nav-item" onclick="showPage('financeiro')"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><div class="nav-tooltip">Financeiro</div></div>
+    <div class="nav-logout" onclick="fazerLogout()" title="Sair"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg></div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar">
+      <span class="topbar-title" id="topbar-title">INÍCIO</span>
+      <span class="topbar-sub" id="topbar-sub">Painel principal</span>
+      <div class="topbar-right">
+        <span class="topbar-user" id="topbar-user"></span>
+        <button onclick="imprimirPagina()" style="background:transparent;border:1px solid var(--border);color:var(--slate);padding:6px 14px;border-radius:8px;font-family:'DM Sans',sans-serif;font-size:11px;font-weight:500;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;" onmouseover="this.style.borderColor='var(--gold)';this.style.color='var(--gold)'" onmouseout="this.style.borderColor='var(--border)';this.style.color='var(--slate)'">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+          Imprimir
+        </button>
+        <span class="badge-version">V 1.0</span>
+      </div>
+    </div>
+
+    <!-- HOME -->
+    <div class="page active" id="page-home">
+      <div class="home-hero">
+        <div class="gold-line"></div>
+        <h2>BEM-VINDO AO SGI PRO</h2>
+        <p>Sistema completo de gestão imobiliária. Organize clientes, imóveis, vendas e aluguéis em um só lugar.</p>
+      </div>
+      <div class="nav-cards">
+        <div class="nav-card" onclick="showPage('dashboard')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/><line x1="2" y1="20" x2="22" y2="20"/></svg></div><div><div class="nav-card-name">Dashboard</div><div class="nav-card-desc">Relatórios automáticos</div></div></div>
+        <div class="nav-card" onclick="showPage('clientes')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg></div><div><div class="nav-card-name">Clientes</div><div class="nav-card-desc">Compradores e vendedores</div></div></div>
+        <div class="nav-card" onclick="showPage('imoveis')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div><div><div class="nav-card-name">Imóveis</div><div class="nav-card-desc">Portfólio completo</div></div></div>
+        <div class="nav-card" onclick="showPage('vendas')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div><div><div class="nav-card-name">Vendas</div><div class="nav-card-desc">Contratos e comissões</div></div></div>
+        <div class="nav-card" onclick="showPage('aluguel')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div><div><div class="nav-card-name">Aluguel</div><div class="nav-card-desc">Contratos e pagamentos</div></div></div>
+        <div class="nav-card" onclick="showPage('financeiro')"><div class="nav-card-icon"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div><div class="nav-card-name">Financeiro</div><div class="nav-card-desc">Entradas e saídas</div></div></div>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page" id="page-dashboard">
+      <div class="section-head"><div><div class="section-title">DASHBOARD</div><div class="section-desc">Visão geral do negócio</div></div></div>
+      <div class="cards-4">
+        <div class="stat-card" style="--accent:var(--green)"><div class="stat-label">Imóveis Vendidos</div><div class="stat-value" id="d-vendas">0</div><div class="stat-sub">concluídos</div></div>
+        <div class="stat-card" style="--accent:var(--gold)"><div class="stat-label">Imóveis Captados</div><div class="stat-value" id="d-imoveis">0</div><div class="stat-sub">no portfólio</div></div>
+        <div class="stat-card" style="--accent:var(--blue)"><div class="stat-label">Clientes Ativos</div><div class="stat-value" id="d-clientes">0</div><div class="stat-sub">em negociação</div></div>
+        <div class="stat-card" style="--accent:var(--purple)"><div class="stat-label">Aluguéis Ativos</div><div class="stat-value" id="d-alugueis">0</div><div class="stat-sub">contratos</div></div>
+      </div>
+      <div class="cards-3">
+        <div class="stat-card" style="--accent:var(--green)"><div class="stat-label">Comissões Recebidas</div><div class="stat-value" style="font-size:26px" id="d-comissoes">R$ 0</div></div>
+        <div class="stat-card" style="--accent:var(--red)"><div class="stat-label">Comissões Pendentes</div><div class="stat-value" style="font-size:26px" id="d-pendentes">R$ 0</div></div>
+        <div class="stat-card" style="--accent:var(--gold)"><div class="stat-label">Saldo do Mês</div><div class="stat-value" style="font-size:26px" id="d-saldo">R$ 0</div></div>
+      </div>
+    </div>
+
+    <!-- CLIENTES -->
+    <div class="page" id="page-clientes">
+      <div class="section-head"><div><div class="section-title">CLIENTES</div><div class="section-desc">Compradores, vendedores e locatários</div></div><button class="btn-add" onclick="openModal('modal-cliente')">+ Novo Cliente</button></div>
+      <div class="table-wrap">
+        <div class="table-head"><span class="table-title">Todos os Clientes</span></div>
+        <table><thead><tr><th>Nome</th><th>Tipo</th><th>Telefone</th><th>Status</th><th>Follow-up</th><th>Ações</th></tr></thead>
+        <tbody id="tb-clientes"><tr><td colspan="6" style="text-align:center;color:var(--slate);padding:32px">Nenhum cliente. Clique em + Novo Cliente.</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- CLIENTE DETALHE -->
+    <div class="page" id="page-cliente-detalhe">
+      <div class="section-head"><div><div class="section-title" id="cli-nome-titulo">CLIENTE</div><div class="section-desc" id="cli-tipo-titulo"></div></div><button class="btn-back" onclick="showPage('clientes')">← Voltar</button></div>
+      <div class="tabs"><button class="tab-btn active" onclick="switchTab(this,'tab-cli-info')">Informações</button><button class="tab-btn" onclick="switchTab(this,'tab-cli-docs')">📎 Documentos</button></div>
+      <div class="tab-content active" id="tab-cli-info"><div class="detail-grid" id="cli-detalhe-grid"></div></div>
+      <div class="tab-content" id="tab-cli-docs"><div class="doc-grid" id="cli-docs-grid"></div></div>
+    </div>
+
+    <!-- IMÓVEIS -->
+    <div class="page" id="page-imoveis">
+      <div class="section-head"><div><div class="section-title">IMÓVEIS</div><div class="section-desc">Portfólio com documentação vinculada</div></div><button class="btn-add" onclick="openModal('modal-imovel')">+ Novo Imóvel</button></div>
+      <div class="table-wrap">
+        <div class="table-head"><span class="table-title">Portfólio de Imóveis</span></div>
+        <table><thead><tr><th>Endereço</th><th>Tipo</th><th>Finalidade</th><th>Valor</th><th>Quartos</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tb-imoveis"><tr><td colspan="7" style="text-align:center;color:var(--slate);padding:32px">Nenhum imóvel. Clique em + Novo Imóvel.</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- IMÓVEL DETALHE -->
+    <div class="page" id="page-imovel-detalhe">
+      <div class="section-head"><div><div class="section-title" id="im-titulo">IMÓVEL</div><div class="section-desc" id="im-end-sub"></div></div><button class="btn-back" onclick="showPage('imoveis')">← Voltar</button></div>
+      <div class="tabs"><button class="tab-btn active" onclick="switchTab(this,'tab-im-info')">Informações</button><button class="tab-btn" onclick="switchTab(this,'tab-im-docs')">📎 Documentos</button><button class="tab-btn" onclick="switchTab(this,'tab-im-ck')">✅ Checklists</button></div>
+      <div class="tab-content active" id="tab-im-info"><div class="detail-grid" id="im-detalhe-grid"></div></div>
+      <div class="tab-content" id="tab-im-docs"><div class="doc-grid" id="imovel-docs-grid"></div></div>
+      <div class="tab-content" id="tab-im-ck"><div id="im-checklists"></div></div>
+    </div>
+
+    <!-- VENDAS -->
+    <div class="page" id="page-vendas">
+      <div class="section-head"><div><div class="section-title">VENDAS</div><div class="section-desc">Contratos e comissões</div></div><button class="btn-add" onclick="openModal('modal-venda')">+ Nova Venda</button></div>
+      <div class="table-wrap">
+        <div class="table-head"><span class="table-title">Todas as Vendas</span></div>
+        <table><thead><tr><th>Comprador</th><th>Endereço</th><th>Valor</th><th>Comissão</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tb-vendas"><tr><td colspan="6" style="text-align:center;color:var(--slate);padding:32px">Nenhuma venda. Clique em + Nova Venda.</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- ALUGUEL -->
+    <div class="page" id="page-aluguel">
+      <div class="section-head"><div><div class="section-title">ALUGUEL</div><div class="section-desc">Contratos e pagamentos</div></div><button class="btn-add" onclick="openModal('modal-aluguel')">+ Novo Contrato</button></div>
+      <div class="table-wrap">
+        <div class="table-head"><span class="table-title">Contratos de Aluguel</span></div>
+        <table><thead><tr><th>Endereço</th><th>Inquilino</th><th>Valor</th><th>Vencimento</th><th>Pagamento</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody id="tb-alugueis"><tr><td colspan="7" style="text-align:center;color:var(--slate);padding:32px">Nenhum contrato. Clique em + Novo Contrato.</td></tr></tbody></table>
+      </div>
+    </div>
+
+    <!-- FINANCEIRO -->
+    <div class="page" id="page-financeiro">
+      <div class="section-head"><div><div class="section-title">FINANCEIRO</div><div class="section-desc">Entradas, saídas e saldo</div></div><div style="display:flex;gap:10px"><button class="btn-add" onclick="openModal('modal-entrada')">+ Entrada</button><button class="btn-outline" onclick="openModal('modal-saida')">+ Saída</button></div></div>
+      <div class="saldo-card"><div class="saldo-label">Saldo do Mês</div><div class="saldo-value" id="saldo-total">R$ 0,00</div><div class="saldo-sub">Entradas menos Saídas</div></div>
+      <div class="fin-split">
+        <div class="fin-block"><div class="fin-block-head"><div class="fin-dot" style="background:var(--green)"></div><span class="fin-block-title">Entradas</span><span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--green)" id="total-entradas">R$ 0,00</span></div><div id="lista-entradas"><div style="padding:24px;text-align:center;color:var(--slate);font-size:13px">Nenhuma entrada</div></div></div>
+        <div class="fin-block"><div class="fin-block-head"><div class="fin-dot" style="background:var(--red)"></div><span class="fin-block-title">Saídas</span><span style="margin-left:auto;font-size:13px;font-weight:700;color:var(--red)" id="total-saidas">R$ 0,00</span></div><div id="lista-saidas"><div style="padding:24px;text-align:center;color:var(--slate);font-size:13px">Nenhuma saída</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ MODAIS ═══ -->
+<!-- Modal Cliente -->
+<div class="modal-overlay" id="modal-cliente">
+  <div class="modal">
+    <div class="modal-title" id="modal-cli-title">NOVO CLIENTE</div>
+    <div class="modal-sub">Preencha os dados do cliente</div>
+    <div class="input-grid">
+      <div class="input-group span-2"><label class="input-label">Nome completo</label><input class="input-field" id="c-nome" placeholder="Ex: João Silva"></div>
+      <div class="input-group"><label class="input-label">Telefone / WhatsApp</label><input class="input-field" id="c-tel" placeholder="(11) 99999-9999"></div>
+      <div class="input-group"><label class="input-label">Tipo de cliente</label>
+        <select class="input-field" id="c-tipo">
+          <option>Comprador</option><option>Vendedor</option><option>Locatário</option><option>Proprietário</option><option>Comprador e Vendedor</option>
+        </select>
+      </div>
+      <div class="input-group"><label class="input-label">Bairro de interesse</label><input class="input-field" id="c-bairro" placeholder="Ex: Moema"></div>
+      <div class="input-group"><label class="input-label">Valor máximo (R$)</label><input class="input-field" id="c-valor" placeholder="Ex: 500000" type="number"></div>
+      <div class="input-group"><label class="input-label">Status</label>
+        <select class="input-field" id="c-status"><option>Novo</option><option>Em contato</option><option>Visitou</option><option>Proposta</option><option>Fechado</option><option>Perdido</option></select>
+      </div>
+      <div class="input-group"><label class="input-label">Próximo follow-up</label><input class="input-field" id="c-followup" type="date"></div>
+      <div class="input-group"><label class="input-label">Origem do lead</label>
+        <select class="input-field" id="c-origem"><option>Instagram</option><option>Indicação</option><option>WhatsApp</option><option>Portal</option><option>Google</option><option>Outros</option></select>
+      </div>
+      <div class="input-group span-2"><label class="input-label">Observações</label><input class="input-field" id="c-obs" placeholder="Anotações..."></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-cliente')">Cancelar</button>
+      <button class="btn-save" onclick="salvarCliente()">Salvar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Imóvel -->
+<div class="modal-overlay" id="modal-imovel">
+  <div class="modal">
+    <div class="modal-title" id="modal-im-title">NOVO IMÓVEL</div>
+    <div class="modal-sub">Dados completos do imóvel</div>
+    <div class="modal-section" style="border-top:none;padding-top:0">Dados Gerais</div>
+    <div class="input-grid">
+      <div class="input-group span-2"><label class="input-label">Endereço completo</label><input class="input-field" id="i-end" placeholder="Rua, número, bairro, cidade"></div>
+      <div class="input-group"><label class="input-label">Tipo</label><select class="input-field" id="i-tipo"><option>Apartamento</option><option>Casa</option><option>Kitnet</option><option>Studio</option><option>Terreno</option><option>Comercial</option><option>Galpão</option><option>Chácara/Sítio</option></select></div>
+      <div class="input-group"><label class="input-label">Finalidade</label><select class="input-field" id="i-fin"><option>Venda</option><option>Aluguel</option><option>Venda e Aluguel</option></select></div>
+      <div class="input-group"><label class="input-label">Valor pedido (R$)</label><input class="input-field" id="i-valor" placeholder="Ex: 450000" type="number"></div>
+      <div class="input-group"><label class="input-label">Valor sugerido (R$)</label><input class="input-field" id="i-vsuger" placeholder="Ex: 420000" type="number"></div>
+    </div>
+    <div class="modal-section">Metragem e Cômodos</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Área privativa (m²)</label><input class="input-field" id="i-area-priv" type="number" placeholder="Ex: 80"></div>
+      <div class="input-group"><label class="input-label">Área total (m²)</label><input class="input-field" id="i-area-total" type="number" placeholder="Ex: 110"></div>
+      <div class="input-group"><label class="input-label">Quartos</label><input class="input-field" id="i-qtos" type="number" placeholder="Ex: 2"></div>
+      <div class="input-group"><label class="input-label">Suítes</label><input class="input-field" id="i-suites" type="number" placeholder="Ex: 1"></div>
+      <div class="input-group"><label class="input-label">Banheiros sociais</label><input class="input-field" id="i-banheiros" type="number" placeholder="Ex: 1"></div>
+      <div class="input-group"><label class="input-label">Vagas de garagem</label><input class="input-field" id="i-vagas" type="number" placeholder="Ex: 1"></div>
+      <div class="input-group"><label class="input-label">Tipo de vaga</label><select class="input-field" id="i-tipo-vaga"><option>Coberta</option><option>Livre</option><option>Coberta e livre</option><option>Não tem</option></select></div>
+      <div class="input-group"><label class="input-label">Andar</label><input class="input-field" id="i-andar" type="number" placeholder="Ex: 3"></div>
+      <div class="input-group"><label class="input-label">Total de andares</label><input class="input-field" id="i-andares" type="number" placeholder="Ex: 10"></div>
+      <div class="input-group"><label class="input-label">Face solar</label><select class="input-field" id="i-face"><option value="">Não informado</option><option>Norte — sol o dia todo</option><option>Sul</option><option>Leste — sol manhã</option><option>Oeste — sol tarde</option><option>Frente</option><option>Fundos</option></select></div>
+    </div>
+    <div class="modal-section">Características</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Sacada/Varanda</label><select class="input-field" id="i-sacada"><option>Não</option><option>Sim</option><option>Com fechamento em vidro</option></select></div>
+      <div class="input-group"><label class="input-label">Churrasqueira</label><select class="input-field" id="i-churrasco"><option>Não</option><option>Sim — a carvão</option><option>Sim — a gás</option><option>Sim — elétrica</option></select></div>
+      <div class="input-group"><label class="input-label">Móveis planejados</label><select class="input-field" id="i-moveis"><option>Não</option><option>Sim — parcial</option><option>Sim — completo</option></select></div>
+      <div class="input-group"><label class="input-label">Elevador</label><select class="input-field" id="i-elevador"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Ar condicionado</label><select class="input-field" id="i-ar"><option>Não</option><option>Sim — split</option><option>Sim — central</option></select></div>
+      <div class="input-group"><label class="input-label">Edícula</label><select class="input-field" id="i-edicola"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Poço artesiano</label><select class="input-field" id="i-poco"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Poço de ventilação</label><select class="input-field" id="i-ventil"><option>Não</option><option>Sim</option></select></div>
+    </div>
+    <div class="modal-section">Condomínio e Lazer</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Condomínio fechado?</label><select class="input-field" id="i-cond"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Taxa de condomínio (R$)</label><input class="input-field" id="i-taxa-cond" type="number" placeholder="Ex: 828"></div>
+      <div class="input-group"><label class="input-label">Portaria 24h</label><select class="input-field" id="i-portaria"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Piscina</label><select class="input-field" id="i-piscina"><option>Não</option><option>Sim — descoberta</option><option>Sim — coberta e aquecida</option></select></div>
+      <div class="input-group"><label class="input-label">Academia</label><select class="input-field" id="i-academia"><option>Não</option><option>Sim — interna</option><option>Sim — interna e externa</option></select></div>
+      <div class="input-group"><label class="input-label">Salão de festas</label><select class="input-field" id="i-salao"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Playground</label><select class="input-field" id="i-playground"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Quadra poliesportiva</label><select class="input-field" id="i-quadra"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Coworking</label><select class="input-field" id="i-cowork"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Sala de jogos</label><select class="input-field" id="i-jogos"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Brinquedoteca</label><select class="input-field" id="i-brinq"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Espaço Gourmet</label><select class="input-field" id="i-gourmet"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Espaço Zen/Spa</label><select class="input-field" id="i-zen"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Câmeras de segurança</label><select class="input-field" id="i-cameras"><option>Não</option><option>Sim</option></select></div>
+    </div>
+    <div class="modal-section">Documentação e Negociação</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Quitado?</label><select class="input-field" id="i-quit"><option>Sim</option><option>Não</option></select></div>
+      <div class="input-group"><label class="input-label">Escriturado?</label><select class="input-field" id="i-escrit"><option>Sim</option><option>Não</option><option>Em processo</option></select></div>
+      <div class="input-group"><label class="input-label">Planta do imóvel?</label><select class="input-field" id="i-planta"><option>Sim</option><option>Não</option></select></div>
+      <div class="input-group"><label class="input-label">Aceita financiamento?</label><select class="input-field" id="i-financ"><option>Sim</option><option>Não</option></select></div>
+      <div class="input-group"><label class="input-label">Tipo de financiamento</label><select class="input-field" id="i-tfin"><option>Todos</option><option>Caixa</option><option>FGTS</option><option>Minha Casa Minha Vida</option><option>Particular</option></select></div>
+      <div class="input-group"><label class="input-label">Aceita troca?</label><select class="input-field" id="i-troca"><option>Não</option><option>Sim — Imóvel</option><option>Sim — Carro</option><option>Sim — Qualquer</option></select></div>
+      <div class="input-group"><label class="input-label">Exclusividade?</label><select class="input-field" id="i-excl"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Venc. exclusividade</label><input class="input-field" id="i-vexcl" type="date"></div>
+    </div>
+    <div class="modal-section">Proprietário / Vendedor</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Nome do proprietário</label><input class="input-field" id="i-prop" placeholder="Nome completo"></div>
+      <div class="input-group"><label class="input-label">Contato do proprietário</label><input class="input-field" id="i-cprop" placeholder="(11) 99999-9999"></div>
+      <div class="input-group span-2"><label class="input-label">Vincular cliente vendedor</label><select class="input-field" id="i-cliente-vinc"><option value="">— Selecione —</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal('modal-imovel')">Cancelar</button>
+      <button class="btn-save" onclick="salvarImovel()">Salvar Imóvel</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Venda -->
+<div class="modal-overlay" id="modal-venda">
+  <div class="modal">
+    <div class="modal-title" id="modal-vd-title">NOVA VENDA</div>
+    <div class="modal-sub">Dados do processo de venda</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Nome do comprador</label><input class="input-field" id="v-comp" placeholder="Nome completo"></div>
+      <div class="input-group"><label class="input-label">Contato do comprador</label><input class="input-field" id="v-ccomp" placeholder="(11) 99999-9999"></div>
+      <div class="input-group span-2"><label class="input-label">Endereço do imóvel</label><input class="input-field" id="v-end" placeholder="Endereço completo"></div>
+      <div class="input-group"><label class="input-label">Valor total (R$)</label><input class="input-field" id="v-valor" type="number" placeholder="Ex: 500000"></div>
+      <div class="input-group"><label class="input-label">Valor do sinal (R$)</label><input class="input-field" id="v-sinal" type="number" placeholder="Ex: 50000"></div>
+      <div class="input-group"><label class="input-label">Forma de pagamento</label><select class="input-field" id="v-pgto"><option>À vista</option><option>Financiamento</option><option>FGTS</option><option>Misto</option></select></div>
+      <div class="input-group"><label class="input-label">Comissão (%)</label><input class="input-field" id="v-comis" type="number" placeholder="Ex: 6"></div>
+      <div class="input-group"><label class="input-label">ITBI pago?</label><select class="input-field" id="v-itbi"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Escritura feita?</label><select class="input-field" id="v-escrit"><option>Não</option><option>Sim</option></select></div>
+      <div class="input-group"><label class="input-label">Status</label><select class="input-field" id="v-status"><option>Em andamento</option><option>Concluída</option><option>Cancelada</option></select></div>
+      <div class="input-group"><label class="input-label">Comissão recebida?</label><select class="input-field" id="v-crec"><option>Não</option><option>Sim</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-venda')">Cancelar</button><button class="btn-save" onclick="salvarVenda()">Salvar Venda</button></div>
+  </div>
+</div>
+
+<!-- Modal Aluguel -->
+<div class="modal-overlay" id="modal-aluguel">
+  <div class="modal">
+    <div class="modal-title" id="modal-al-title">NOVO CONTRATO</div>
+    <div class="modal-sub">Dados completos do aluguel</div>
+    <div class="modal-section" style="border-top:none;padding-top:0">Dados do Imóvel</div>
+    <div class="input-grid">
+      <div class="input-group span-2"><label class="input-label">Endereço</label><input class="input-field" id="al-end" placeholder="Endereço completo"></div>
+      <div class="input-group"><label class="input-label">Valor do aluguel (R$)</label><input class="input-field" id="al-valor" type="number" placeholder="Ex: 2500"></div>
+      <div class="input-group"><label class="input-label">Dia de vencimento</label><input class="input-field" id="al-venc" type="number" placeholder="Ex: 10" min="1" max="31"></div>
+      <div class="input-group"><label class="input-label">Início do contrato</label><input class="input-field" id="al-inicio" type="date"></div>
+      <div class="input-group"><label class="input-label">Vencimento do contrato</label><input class="input-field" id="al-vcontrato" type="date"></div>
+      <div class="input-group"><label class="input-label">Status pagamento</label><select class="input-field" id="al-pgto"><option>Em dia</option><option>Pendente</option><option>Atrasado</option></select></div>
+      <div class="input-group"><label class="input-label">Status contrato</label><select class="input-field" id="al-status"><option>Ativo</option><option>Encerrado</option><option>Em renovação</option></select></div>
+    </div>
+    <div class="modal-section">Dados do Inquilino</div>
+    <div class="input-grid">
+      <div class="input-group"><label class="input-label">Nome completo</label><input class="input-field" id="al-inq" placeholder="Nome completo"></div>
+      <div class="input-group"><label class="input-label">CPF</label><input class="input-field" id="al-cpf" placeholder="000.000.000-00"></div>
+      <div class="input-group"><label class="input-label">RG</label><input class="input-field" id="al-rg" placeholder="00.000.000-0"></div>
+      <div class="input-group"><label class="input-label">Estado civil</label><select class="input-field" id="al-ecivil"><option>Solteiro(a)</option><option>Casado(a)</option><option>Divorciado(a)</option><option>Viúvo(a)</option><option>União estável</option></select></div>
+      <div class="input-group"><label class="input-label">Telefone</label><input class="input-field" id="al-cinq" placeholder="(11) 99999-9999"></div>
+      <div class="input-group"><label class="input-label">E-mail</label><input class="input-field" id="al-email" type="email" placeholder="email@email.com"></div>
+      <div class="input-group"><label class="input-label">Profissão</label><input class="input-field" id="al-prof" placeholder="Ex: Analista"></div>
+      <div class="input-group"><label class="input-label">Salário bruto (R$)</label><input class="input-field" id="al-salario" type="number" placeholder="Ex: 5000"></div>
+      <div class="input-group"><label class="input-label">SPC / Serasa</label><select class="input-field" id="al-spc"><option>Não consultado</option><option>Nome limpo</option><option>Restrição encontrada</option></select></div>
+      <div class="input-group"><label class="input-label">Cônjuge assina?</label><select class="input-field" id="al-conjuge"><option>Não se aplica</option><option>Sim — pendente</option><option>Sim — assinado</option></select></div>
+    </div>
+    <div class="modal-section">Fiador</div>
+    <div class="input-grid">
+      <div class="input-group span-2" style="flex-direction:row;align-items:center;gap:16px;background:var(--navy-3);border-radius:12px;padding:14px;">
+        <label class="input-label" style="margin:0;white-space:nowrap">Precisa de fiador?</label>
+        <select class="input-field" id="al-fiador-needed" onchange="toggleFiador()" style="flex:1;max-width:180px"><option value="nao">Não</option><option value="sim">Sim</option></select>
+      </div>
+    </div>
+    <div id="bloco-fiador" style="display:none">
+      <div class="input-grid" style="margin-top:12px">
+        <div class="input-group"><label class="input-label">Nome do fiador</label><input class="input-field" id="al-fnome" placeholder="Nome completo"></div>
+        <div class="input-group"><label class="input-label">CPF do fiador</label><input class="input-field" id="al-fcpf" placeholder="000.000.000-00"></div>
+        <div class="input-group"><label class="input-label">RG do fiador</label><input class="input-field" id="al-frg" placeholder="00.000.000-0"></div>
+        <div class="input-group"><label class="input-label">Telefone do fiador</label><input class="input-field" id="al-ftel" placeholder="(11) 99999-9999"></div>
+        <div class="input-group"><label class="input-label">Profissão do fiador</label><input class="input-field" id="al-fprof" placeholder="Ex: Empresário"></div>
+        <div class="input-group"><label class="input-label">Salário do fiador (R$)</label><input class="input-field" id="al-fsalario" type="number" placeholder="Ex: 8000"></div>
+        <div class="input-group"><label class="input-label">Imóvel próprio?</label><select class="input-field" id="al-fimovel"><option>Sim</option><option>Não</option></select></div>
+        <div class="input-group"><label class="input-label">SPC / Serasa do fiador</label><select class="input-field" id="al-fspc"><option>Não consultado</option><option>Nome limpo</option><option>Restrição encontrada</option></select></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-aluguel')">Cancelar</button><button class="btn-save" onclick="salvarAluguel()">Salvar Contrato</button></div>
+  </div>
+</div>
+
+<!-- Modal Entrada -->
+<div class="modal-overlay" id="modal-entrada">
+  <div class="modal">
+    <div class="modal-title">NOVA ENTRADA</div>
+    <div class="modal-sub">Registrar receita</div>
+    <div class="input-grid">
+      <div class="input-group span-2"><label class="input-label">Descrição</label><input class="input-field" id="e-desc" placeholder="Ex: Comissão venda Rua das Flores"></div>
+      <div class="input-group"><label class="input-label">Tipo</label><select class="input-field" id="e-tipo"><option>Comissão de venda</option><option>Comissão de aluguel</option><option>Honorários</option><option>Outros</option></select></div>
+      <div class="input-group"><label class="input-label">Valor (R$)</label><input class="input-field" id="e-valor" type="number" placeholder="Ex: 15000"></div>
+      <div class="input-group"><label class="input-label">Data</label><input class="input-field" id="e-data" type="date"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-entrada')">Cancelar</button><button class="btn-save" onclick="salvarEntrada()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- Modal Saída -->
+<div class="modal-overlay" id="modal-saida">
+  <div class="modal">
+    <div class="modal-title">NOVA SAÍDA</div>
+    <div class="modal-sub">Registrar despesa</div>
+    <div class="input-grid">
+      <div class="input-group span-2"><label class="input-label">Descrição</label><input class="input-field" id="s-desc" placeholder="Ex: Combustível, anúncio..."></div>
+      <div class="input-group"><label class="input-label">Tipo</label><select class="input-field" id="s-tipo"><option>Marketing</option><option>Combustível</option><option>Alimentação</option><option>Cartório</option><option>Outros</option></select></div>
+      <div class="input-group"><label class="input-label">Valor (R$)</label><input class="input-field" id="s-valor" type="number" placeholder="Ex: 500"></div>
+      <div class="input-group"><label class="input-label">Data</label><input class="input-field" id="s-data" type="date"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-cancel" onclick="closeModal('modal-saida')">Cancelar</button><button class="btn-save" onclick="salvarSaida()">Salvar</button></div>
+  </div>
+</div>
+
+<!-- Modal Confirmar Exclusão -->
+<div class="modal-overlay" id="modal-confirm">
+  <div class="confirm-modal">
+    <div class="confirm-title">Confirmar exclusão</div>
+    <div class="confirm-sub" id="confirm-msg">Tem certeza que deseja excluir este registro?</div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-cancel" onclick="closeModal('modal-confirm')">Cancelar</button>
+      <button class="btn-confirm-delete" id="btn-confirm-ok">Excluir</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── CONTAS DEMO PRÉ-CRIADAS ──
+const DEMO_USERS = [
+  { nome:'Demo Corretor 1', email:'demo1@sgipro.com', senha:'demo1234', codigo:'DEMO-001' },
+  { nome:'Demo Corretor 2', email:'demo2@sgipro.com', senha:'demo1234', codigo:'DEMO-002' },
+];
+
+const CODIGOS_VALIDOS = ['SGIPRO2025','SGIPRO-BASICO','SGIPRO-PREMIUM','DEMO-001','DEMO-002'];
+
+// ── INICIALIZAR DEMOS NO STORAGE ──
+function inicializarDemos(){
+  let usuarios = JSON.parse(localStorage.getItem('sgipro_users')||'[]');
+  DEMO_USERS.forEach(d=>{
+    if(!usuarios.find(u=>u.email===d.email)){
+      usuarios.push({nome:d.nome,email:d.email,senha:d.senha,codigo:d.codigo,
+        dados:{clientes:[],imoveis:[],vendas:[],alugueis:[],entradas:[],saidas:[]}});
+    }
+  });
+  localStorage.setItem('sgipro_users',JSON.stringify(usuarios));
+}
+inicializarDemos();
+
+// ── DADOS DO USUÁRIO ATUAL ──
+let usuarioAtual = null;
+const db = { clientes:[], imoveis:[], vendas:[], alugueis:[], entradas:[], saidas:[] };
+let editIdx = { clientes:null, imoveis:null, vendas:null, alugueis:null };
+let currentCliIdx=0, currentImIdx=0;
+
+// ── SCREENS ──
+function showScreen(id){
+  // Esconde todas as screens
+  document.querySelectorAll('.screen').forEach(s=>{
+    s.classList.remove('active');
+    s.style.display='none';
+  });
+  const el=document.getElementById('screen-'+id);
+  if(!el)return;
+  el.classList.add('active');
+  // Cada screen tem seu display correto
+  if(id==='app'){
+    el.style.display='flex';
+  } else if(id==='auth'){
+    el.style.display='flex';
+    el.style.alignItems='center';
+    el.style.justifyContent='center';
+    el.style.minHeight='100vh';
+  } else {
+    el.style.display='block';
+  }
+}
+
+// ── AUTH ──
+function switchAuthTab(tab){
+  document.querySelectorAll('.auth-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.auth-form').forEach(f=>f.classList.remove('active'));
+  document.querySelector(`.auth-tab:nth-child(${tab==='login'?1:2})`).classList.add('active');
+  document.getElementById('form-'+tab).classList.add('active');
+}
+
+function fazerCadastro(){
+  const nome=document.getElementById('cad-nome').value.trim();
+  const email=document.getElementById('cad-email').value.trim().toLowerCase();
+  const senha=document.getElementById('cad-senha').value;
+  const codigo=document.getElementById('cad-codigo').value.trim().toUpperCase();
+  const msg=document.getElementById('msg-cadastro');
+  msg.className='auth-msg';
+  if(!nome||!email||!senha){msg.className='auth-msg error';msg.textContent='Preencha todos os campos.';return;}
+  if(senha.length<6){msg.className='auth-msg error';msg.textContent='Senha deve ter no mínimo 6 caracteres.';return;}
+  if(!CODIGOS_VALIDOS.includes(codigo)){msg.className='auth-msg error';msg.textContent='Código de acesso inválido. Verifique o e-mail de confirmação da compra.';return;}
+  const usuarios=JSON.parse(localStorage.getItem('sgipro_users')||'[]');
+  if(usuarios.find(u=>u.email===email)){msg.className='auth-msg error';msg.textContent='Este e-mail já possui uma conta.';return;}
+  usuarios.push({nome,email,senha,codigo,dados:{clientes:[],imoveis:[],vendas:[],alugueis:[],entradas:[],saidas:[]}});
+  localStorage.setItem('sgipro_users',JSON.stringify(usuarios));
+  msg.className='auth-msg success';msg.textContent='Conta criada com sucesso! Entrando...';
+  setTimeout(()=>{document.getElementById('login-email').value=email;document.getElementById('login-senha').value=senha;switchAuthTab('login');fazerLogin();},1000);
+}
+
+function fazerLogin(){
+  const email=document.getElementById('login-email').value.trim().toLowerCase();
+  const senha=document.getElementById('login-senha').value;
+  const msg=document.getElementById('msg-login');
+  msg.className='auth-msg';
+  if(!email||!senha){msg.className='auth-msg error';msg.textContent='Preencha e-mail e senha.';return;}
+  const usuarios=JSON.parse(localStorage.getItem('sgipro_users')||'[]');
+  const user=usuarios.find(u=>u.email===email&&u.senha===senha);
+  if(!user){msg.className='auth-msg error';msg.textContent='E-mail ou senha incorretos.';return;}
+  usuarioAtual={email:user.email,nome:user.nome};
+  // carrega APENAS os dados deste usuário — isolados dos outros
+  const dadosUser=JSON.parse(JSON.stringify(user.dados||{}));
+  db.clientes=dadosUser.clientes||[];
+  db.imoveis=dadosUser.imoveis||[];
+  db.vendas=dadosUser.vendas||[];
+  db.alugueis=dadosUser.alugueis||[];
+  db.entradas=dadosUser.entradas||[];
+  db.saidas=dadosUser.saidas||[];
+  document.getElementById('topbar-user').textContent=user.nome;
+  showScreen('app');showPage('home');
+}
+
+function fazerLogout(){
+  salvarDadosUsuario(); // salva antes de sair
+  usuarioAtual=null;
+  // limpa memória — dados permanecem no storage, não na tela
+  db.clientes=[];db.imoveis=[];db.vendas=[];db.alugueis=[];db.entradas=[];db.saidas=[];
+  document.getElementById('login-email').value='';
+  document.getElementById('login-senha').value='';
+  document.getElementById('msg-login').className='auth-msg';
+  showScreen('auth');
+}
+
+function salvarDadosUsuario(){
+  if(!usuarioAtual)return;
+  const usuarios=JSON.parse(localStorage.getItem('sgipro_users')||'[]');
+  const idx=usuarios.findIndex(u=>u.email===usuarioAtual.email);
+  if(idx>=0){
+    usuarios[idx].dados=JSON.parse(JSON.stringify(db));
+    localStorage.setItem('sgipro_users',JSON.stringify(usuarios));
+  }
+}
+
+// ── NAVIGATION ──
+const pageNames={
+  home:['INÍCIO','Painel principal'],dashboard:['DASHBOARD','Visão geral'],
+  clientes:['CLIENTES','Compradores e vendedores'],'cliente-detalhe':['CLIENTE','Detalhes'],
+  imoveis:['IMÓVEIS','Portfólio'],'imovel-detalhe':['IMÓVEL','Detalhes'],
+  vendas:['VENDAS','Contratos'],aluguel:['ALUGUEL','Contratos'],financeiro:['FINANCEIRO','Entradas e saídas']
+};
+const navOrder=['home','dashboard','clientes','imoveis','vendas','aluguel','financeiro'];
+
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  const idx=navOrder.indexOf(id);
+  const items=document.querySelectorAll('.nav-item');
+  if(idx>=0&&items[idx])items[idx].classList.add('active');
+  const info=pageNames[id]||['SGI PRO',''];
+  document.getElementById('topbar-title').textContent=info[0];
+  document.getElementById('topbar-sub').textContent=info[1];
+  if(id==='dashboard')updateDashboard();
+}
+
+// ── TABS ──
+function switchTab(btn,tabId){
+  const parent=btn.closest('.page');
+  parent.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  parent.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(tabId).classList.add('active');
+}
+
+// ── MODALS ──
+function openModal(id){
+  if(id==='modal-imovel') atualizarSelectVendedores();
+  document.getElementById(id).classList.add('open');
+}
+function closeModal(id){
+  document.getElementById(id).classList.remove('open');
+  if(id==='modal-cliente'){editIdx.clientes=null;document.getElementById('modal-cli-title').textContent='NOVO CLIENTE';}
+  if(id==='modal-imovel'){editIdx.imoveis=null;document.getElementById('modal-im-title').textContent='NOVO IMÓVEL';}
+  if(id==='modal-venda'){editIdx.vendas=null;document.getElementById('modal-vd-title').textContent='NOVA VENDA';}
+  if(id==='modal-aluguel'){editIdx.alugueis=null;document.getElementById('modal-al-title').textContent='NOVO CONTRATO';}
+}
+document.querySelectorAll('.modal-overlay').forEach(m=>{m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('open');});});
+
+// ── UTILS ──
+function badge(txt){
+  const map={'Novo':'s-blue','Em contato':'s-gold','Visitou':'s-gold','Proposta':'s-purple','Fechado':'s-green','Concluída':'s-green','Perdido':'s-red','Cancelada':'s-red','Ativo':'s-green','Em andamento':'s-gold','Em dia':'s-green','Pendente':'s-gold','Atrasado':'s-red','Encerrado':'s-slate','Em renovação':'s-blue','Sim':'s-green','Não':'s-slate','Em processo':'s-gold','Comprador':'s-blue','Vendedor':'s-orange','Locatário':'s-purple','Proprietário':'s-green','Comprador e Vendedor':'s-gold'};
+  return`<span class="status ${map[txt]||'s-slate'}">${txt}</span>`;
+}
+function money(v){return'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2});}
+function gv(id){return document.getElementById(id)?.value||'';}
+function sv(id,val){const el=document.getElementById(id);if(el)el.value=val||'';}
+
+function confirmar(msg,callback){
+  document.getElementById('confirm-msg').textContent=msg;
+  document.getElementById('btn-confirm-ok').onclick=()=>{closeModal('modal-confirm');callback();};
+  openModal('modal-confirm');
+}
+
+// ── CLIENTES ──
+function salvarCliente(){
+  const nome=gv('c-nome').trim();
+  if(!nome){alert('Informe o nome');return;}
+  const c={id:Date.now(),nome,tel:gv('c-tel'),tipo:gv('c-tipo'),bairro:gv('c-bairro'),valor:gv('c-valor'),status:gv('c-status'),followup:gv('c-followup'),origem:gv('c-origem'),obs:gv('c-obs'),docs:{}};
+  if(editIdx.clientes!==null){c.docs=db.clientes[editIdx.clientes].docs;db.clientes[editIdx.clientes]=c;}
+  else db.clientes.push(c);
+  salvarDadosUsuario();renderClientes();closeModal('modal-cliente');
+  document.querySelectorAll('#modal-cliente .input-field').forEach(el=>el.tagName==='SELECT'?el.selectedIndex=0:el.value='');
+}
+
+function renderClientes(){
+  const tb=document.getElementById('tb-clientes');
+  if(!db.clientes.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--slate);padding:32px">Nenhum cliente cadastrado.</td></tr>';return;}
+  tb.innerHTML=db.clientes.map((c,i)=>`<tr>
+    <td class="clickable" onclick="abrirCliente(${i})">${c.nome}</td>
+    <td>${badge(c.tipo)}</td><td>${c.tel||'—'}</td><td>${badge(c.status)}</td><td>${c.followup||'—'}</td>
+    <td><div class="td-actions"><button class="btn-edit" onclick="editarCliente(${i})">Editar</button><button class="btn-delete" onclick="excluirCliente(${i})">Excluir</button></div></td>
+  </tr>`).join('');
+}
+
+function editarCliente(i){
+  const c=db.clientes[i];editIdx.clientes=i;
+  sv('c-nome',c.nome);sv('c-tel',c.tel);sv('c-tipo',c.tipo);sv('c-bairro',c.bairro);
+  sv('c-valor',c.valor);sv('c-status',c.status);sv('c-followup',c.followup);sv('c-origem',c.origem);sv('c-obs',c.obs);
+  document.getElementById('modal-cli-title').textContent='EDITAR CLIENTE';
+  openModal('modal-cliente');
+}
+
+function excluirCliente(i){confirmar('Excluir este cliente?',()=>{db.clientes.splice(i,1);salvarDadosUsuario();renderClientes();});}
+
+function abrirCliente(i){
+  currentCliIdx=i;const c=db.clientes[i];if(!c.docs)c.docs={};
+  document.getElementById('cli-nome-titulo').textContent=c.nome.toUpperCase();
+  document.getElementById('cli-tipo-titulo').textContent=c.tipo;
+  document.getElementById('cli-detalhe-grid').innerHTML=`
+    <div class="detail-item"><div class="detail-item-label">Tipo</div><div class="detail-item-val">${badge(c.tipo)}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Telefone</div><div class="detail-item-val">${c.tel||'—'}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Status</div><div class="detail-item-val">${badge(c.status)}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Bairro</div><div class="detail-item-val">${c.bairro||'—'}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Valor Máx.</div><div class="detail-item-val">${c.valor?money(c.valor):'—'}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Follow-up</div><div class="detail-item-val">${c.followup||'—'}</div></div>
+    <div class="detail-item"><div class="detail-item-label">Origem</div><div class="detail-item-val">${c.origem||'—'}</div></div>
+    ${c.obs?`<div class="detail-item"><div class="detail-item-label">Observações</div><div class="detail-item-val">${c.obs}</div></div>`:''}
+  `;
+  document.querySelectorAll('#page-cliente-detalhe .tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('#page-cliente-detalhe .tab-content').forEach((t,i)=>t.classList.toggle('active',i===0));
+  renderDocGrid('cli-docs-grid',[
+    {key:'cpf',label:'CPF',obrig:true},{key:'rg_cnh',label:'RG ou CNH'},{key:'comp_renda',label:'Comprovante de Renda'},
+    {key:'comp_res',label:'Comprovante de Residência'},{key:'ir',label:'Declaração de IR'},{key:'cert_civil',label:'Certidão de Estado Civil'},{key:'cert_debitos',label:'Certidão Negativa de Débitos'}
+  ],c.docs);
+  showPage('cliente-detalhe');
+}
+
+// ── IMÓVEIS ──
+function atualizarSelectVendedores(){
+  const sel=document.getElementById('i-cliente-vinc');
+  sel.innerHTML='<option value="">— Selecione —</option>'+
+    db.clientes.filter(c=>['Vendedor','Proprietário','Comprador e Vendedor'].includes(c.tipo))
+    .map(v=>`<option value="${v.id}">${v.nome}</option>`).join('');
+}
+
+const CK_ITEMS={
+  avista:['Matrícula atualizada','RGI','Certidão de ônus reais','Habite-se','Negativa de débitos municipais','Negativa de débitos condominiais','Planta aprovada'],
+  financiamento:['Matrícula sem gravames','Aprovação na vistoria do banco','IPTU quitado','Condomínio quitado','Área construída averbada'],
+  fgts:['Imóvel residencial urbano','Valor máximo R$ 1.500.000','Vendedor não usou FGTS nos últimos 3 anos','Mínimo 3 anos CLT','Sem outro financiamento SFH ativo','Extrato do FGTS','Declaração de IR'],
+  comprador:['RG e CPF ou CNH','Comprovante de residência','Certidão de estado civil','Comprovante de renda','Declaração de IR','Certidão negativa de débitos']
+};
+
+function salvarImovel(){
+  const end=gv('i-end').trim();if(!end){alert('Informe o endereço');return;}
+  const clienteVincId=gv('i-cliente-vinc');
+  const cv=clienteVincId?db.clientes.find(c=>c.id==clienteVincId):null;
+  const im={id:Date.now(),end,tipo:gv('i-tipo'),fin:gv('i-fin'),valor:gv('i-valor'),vsuger:gv('i-vsuger'),
+    areaPriv:gv('i-area-priv'),areaTotal:gv('i-area-total'),qtos:gv('i-qtos'),suites:gv('i-suites'),banheiros:gv('i-banheiros'),
+    vagas:gv('i-vagas'),tipoVaga:gv('i-tipo-vaga'),andar:gv('i-andar'),andares:gv('i-andares'),face:gv('i-face'),
+    sacada:gv('i-sacada'),churrasco:gv('i-churrasco'),moveis:gv('i-moveis'),elevador:gv('i-elevador'),
+    ar:gv('i-ar'),edicola:gv('i-edicola'),poco:gv('i-poco'),ventil:gv('i-ventil'),
+    cond:gv('i-cond'),taxaCond:gv('i-taxa-cond'),portaria:gv('i-portaria'),piscina:gv('i-piscina'),
+    academia:gv('i-academia'),salao:gv('i-salao'),playground:gv('i-playground'),quadra:gv('i-quadra'),
+    cowork:gv('i-cowork'),jogos:gv('i-jogos'),brinq:gv('i-brinq'),gourmet:gv('i-gourmet'),zen:gv('i-zen'),cameras:gv('i-cameras'),
+    quit:gv('i-quit'),escrit:gv('i-escrit'),planta:gv('i-planta'),financ:gv('i-financ'),tfin:gv('i-tfin'),
+    troca:gv('i-troca'),excl:gv('i-excl'),vexcl:gv('i-vexcl'),
+    prop:gv('i-prop')||(cv?cv.nome:''),cprop:gv('i-cprop')||(cv?cv.tel:''),clienteVincId,
+    status:'Disponível',docs:{},
+    checklist:{avista:CK_ITEMS.avista.map(()=>false),financiamento:CK_ITEMS.financiamento.map(()=>false),fgts:CK_ITEMS.fgts.map(()=>false),comprador:CK_ITEMS.comprador.map(()=>false)}
+  };
+  if(editIdx.imoveis!==null){im.docs=db.imoveis[editIdx.imoveis].docs;im.checklist=db.imoveis[editIdx.imoveis].checklist;db.imoveis[editIdx.imoveis]=im;}
+  else db.imoveis.push(im);
+  salvarDadosUsuario();renderImoveis();closeModal('modal-imovel');
+  document.querySelectorAll('#modal-imovel .input-field').forEach(el=>el.tagName==='SELECT'?el.selectedIndex=0:el.value='');
+}
+
+function renderImoveis(){
+  const tb=document.getElementById('tb-imoveis');
+  if(!db.imoveis.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--slate);padding:32px">Nenhum imóvel cadastrado.</td></tr>';return;}
+  tb.innerHTML=db.imoveis.map((im,i)=>`<tr>
+    <td class="clickable" onclick="abrirImovel(${i})">${im.end}</td>
+    <td>${im.tipo}</td><td>${im.fin}</td><td>${im.valor?money(im.valor):'—'}</td>
+    <td>${im.qtos||'—'} qtos</td><td>${badge(im.status)}</td>
+    <td><div class="td-actions"><button class="btn-edit" onclick="editarImovel(${i})">Editar</button><button class="btn-delete" onclick="excluirImovel(${i})">Excluir</button></div></td>
+  </tr>`).join('');
+}
+
+function editarImovel(i){
+  const im=db.imoveis[i];editIdx.imoveis=i;atualizarSelectVendedores();
+  const fields=['i-end','i-tipo','i-fin','i-valor','i-vsuger','i-area-priv','i-area-total','i-qtos','i-suites','i-banheiros','i-vagas','i-tipo-vaga','i-andar','i-andares','i-face','i-sacada','i-churrasco','i-moveis','i-elevador','i-ar','i-edicola','i-poco','i-ventil','i-cond','i-taxa-cond','i-portaria','i-piscina','i-academia','i-salao','i-playground','i-quadra','i-cowork','i-jogos','i-brinq','i-gourmet','i-zen','i-cameras','i-quit','i-escrit','i-planta','i-financ','i-tfin','i-troca','i-excl','i-vexcl','i-prop','i-cprop'];
+  const vals=[im.end,im.tipo,im.fin,im.valor,im.vsuger,im.areaPriv,im.areaTotal,im.qtos,im.suites,im.banheiros,im.vagas,im.tipoVaga,im.andar,im.andares,im.face,im.sacada,im.churrasco,im.moveis,im.elevador,im.ar,im.edicola,im.poco,im.ventil,im.cond,im.taxaCond,im.portaria,im.piscina,im.academia,im.salao,im.playground,im.quadra,im.cowork,im.jogos,im.brinq,im.gourmet,im.zen,im.cameras,im.quit,im.escrit,im.planta,im.financ,im.tfin,im.troca,im.excl,im.vexcl,im.prop,im.cprop];
+  fields.forEach((f,i)=>sv(f,vals[i]));
+  document.getElementById('modal-im-title').textContent='EDITAR IMÓVEL';
+  openModal('modal-imovel');
+}
+
+function excluirImovel(i){confirmar('Excluir este imóvel?',()=>{db.imoveis.splice(i,1);salvarDadosUsuario();renderImoveis();});}
+
+function abrirImovel(i){
+  currentImIdx=i;const im=db.imoveis[i];if(!im.docs)im.docs={};
+  document.getElementById('im-titulo').textContent=im.tipo.toUpperCase();
+  document.getElementById('im-end-sub').textContent=im.end;
+  const di=document.getElementById('im-detalhe-grid');
+  const row=(l,v)=>`<div class="detail-item"><div class="detail-item-label">${l}</div><div class="detail-item-val">${v||'—'}</div></div>`;
+  di.innerHTML=
+    row('Tipo',im.tipo)+row('Finalidade',im.fin)+row('Status',badge(im.status))+
+    row('Valor Pedido',im.valor?money(im.valor):'')+row('Valor Sugerido',im.vsuger?money(im.vsuger):'')+
+    row('Área Privativa',im.areaPriv?im.areaPriv+' m²':'')+row('Área Total',im.areaTotal?im.areaTotal+' m²':'')+
+    row('Quartos',im.qtos)+row('Suítes',im.suites)+row('Banheiros Sociais',im.banheiros)+
+    row('Vagas',im.vagas?im.vagas+' — '+im.tipoVaga:'')+row('Andar',im.andar?im.andar+'º':'')+
+    row('Total Andares',im.andares)+row('Face Solar',im.face)+
+    row('Sacada/Varanda',im.sacada)+row('Churrasqueira',im.churrasco)+row('Móveis Planejados',im.moveis)+
+    row('Elevador',im.elevador)+row('Ar Condicionado',im.ar)+row('Edícula',im.edicola)+
+    row('Poço Artesiano',im.poco)+row('Poço Ventilação',im.ventil)+
+    row('Condomínio Fechado',im.cond)+row('Taxa Condomínio',im.taxaCond?money(im.taxaCond)+'/mês':'')+
+    row('Portaria 24h',im.portaria)+row('Câmeras',im.cameras)+
+    row('Piscina',im.piscina)+row('Academia',im.academia)+row('Salão de Festas',im.salao)+
+    row('Playground',im.playground)+row('Quadra',im.quadra)+row('Coworking',im.cowork)+
+    row('Sala de Jogos',im.jogos)+row('Brinquedoteca',im.brinq)+row('Espaço Gourmet',im.gourmet)+row('Espaço Zen',im.zen)+
+    row('Quitado',badge(im.quit))+row('Escriturado',badge(im.escrit))+row('Planta',badge(im.planta))+
+    row('Aceita Financ.',badge(im.financ))+row('Tipo Financ.',im.tfin)+row('Aceita Troca',im.troca)+
+    row('Exclusividade',badge(im.excl)+(im.vexcl?' até '+im.vexcl:''))+
+    row('Proprietário',im.prop)+row('Contato',im.cprop);
+
+  const ckSecs=[{key:'avista',title:'Venda à Vista',color:'var(--blue)'},{key:'financiamento',title:'Financiamento',color:'var(--green)'},{key:'fgts',title:'FGTS',color:'var(--gold)'},{key:'comprador',title:'Documentos do Comprador',color:'var(--purple)'}];
+  document.getElementById('im-checklists').innerHTML=ckSecs.map(s=>{
+    const items=CK_ITEMS[s.key],checks=im.checklist[s.key],ok=checks.filter(Boolean).length;
+    return`<div class="ck-section"><div class="ck-header"><div class="ck-dot" style="background:${s.color}"></div><span class="ck-title">${s.title}</span><span class="ck-progress">${ok}/${items.length}</span></div>
+    ${items.map((item,i)=>`<div class="ck-item${checks[i]?' done':''}" onclick="toggleCK(${currentImIdx},'${s.key}',${i},this)"><div class="ck-box${checks[i]?' checked':''}"></div><span class="ck-text">${item}</span></div>`).join('')}</div>`;
+  }).join('');
+
+  document.querySelectorAll('#page-imovel-detalhe .tab-btn').forEach((b,i)=>b.classList.toggle('active',i===0));
+  document.querySelectorAll('#page-imovel-detalhe .tab-content').forEach((t,i)=>t.classList.toggle('active',i===0));
+  renderDocGrid('imovel-docs-grid',[
+    {key:'matricula',label:'Matrícula',obrig:true},{key:'escritura',label:'Escritura'},{key:'planta',label:'Planta'},
+    {key:'habite_se',label:'Habite-se'},{key:'iptu',label:'IPTU'},{key:'cert_onus',label:'Certidão de Ônus'},
+    {key:'neg_munic',label:'Negativa Municipal'},{key:'neg_cond',label:'Negativa Condominial'}
+  ],im.docs);
+  showPage('imovel-detalhe');
+}
+
+function toggleCK(imIdx,sKey,itemIdx,el){
+  db.imoveis[imIdx].checklist[sKey][itemIdx]=!db.imoveis[imIdx].checklist[sKey][itemIdx];
+  const checked=db.imoveis[imIdx].checklist[sKey][itemIdx];
+  el.classList.toggle('done',checked);el.querySelector('.ck-box').classList.toggle('checked',checked);
+  const ok=db.imoveis[imIdx].checklist[sKey].filter(Boolean).length;
+  el.closest('.ck-section').querySelector('.ck-progress').textContent=`${ok}/${CK_ITEMS[sKey].length}`;
+  salvarDadosUsuario();renderImoveis();
+}
+
+// ── DOCS ──
+let docsStore=null;
+function getDocsStore(containerId){
+  if(containerId==='cli-docs-grid')return db.clientes[currentCliIdx]?.docs;
+  if(containerId==='imovel-docs-grid')return db.imoveis[currentImIdx]?.docs;
+  return null;
+}
+function renderDocGrid(containerId,docsDef,store){
+  const c=document.getElementById(containerId);if(!c)return;
+  const ds=JSON.stringify(docsDef).replace(/"/g,'&quot;');
+  c.innerHTML=docsDef.map(d=>{
+    const f=store[d.key];
+    return`<div class="doc-card">
+      <div class="doc-card-label">${d.label}${d.obrig?' <span style="color:var(--red)">*</span>':''}</div>
+      ${f?`<div>${f.type&&f.type.startsWith('image/')?`<img class="doc-img" src="${f.url}" onclick="window.open('${f.url}')">`:
+      `<div style="padding:8px;background:var(--navy-3);border-radius:6px;font-size:11px;color:var(--slate-2)">📄 ${f.name}</div>`}
+      <div style="display:flex;align-items:center;gap:8px;margin-top:8px"><span class="status s-green" style="font-size:10px">✓ Anexado</span><span class="doc-remove" onclick="removerDoc('${containerId}','${d.key}','${ds}')">Remover</span></div></div>`
+      :`<label class="doc-upload"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>Anexar<input type="file" accept="image/*,.pdf" onchange="uploadDoc('${containerId}','${d.key}',this,'${ds}')"></label>`}
+    </div>`;
+  }).join('');
+}
+function uploadDoc(containerId,key,input,ds){
+  const f=input.files[0];if(!f)return;
+  const docsDef=JSON.parse(ds.replace(/&quot;/g,'"'));
+  const store=getDocsStore(containerId);if(!store)return;
+  const r=new FileReader();
+  r.onload=e=>{store[key]={name:f.name,type:f.type,url:e.target.result};salvarDadosUsuario();renderDocGrid(containerId,docsDef,store);};
+  r.readAsDataURL(f);
+}
+function removerDoc(containerId,key,ds){
+  const docsDef=JSON.parse(ds.replace(/&quot;/g,'"'));
+  const store=getDocsStore(containerId);if(!store)return;
+  delete store[key];salvarDadosUsuario();renderDocGrid(containerId,docsDef,store);
+}
+
+// ── VENDAS ──
+function salvarVenda(){
+  const comp=gv('v-comp').trim();if(!comp){alert('Informe o comprador');return;}
+  const valor=Number(gv('v-valor'))||0,comis=Number(gv('v-comis'))||0;
+  const v={id:Date.now(),comp,ccomp:gv('v-ccomp'),end:gv('v-end'),valor,sinal:Number(gv('v-sinal'))||0,pgto:gv('v-pgto'),comis,valorComis:valor*comis/100,itbi:gv('v-itbi'),escrit:gv('v-escrit'),status:gv('v-status'),crec:gv('v-crec')};
+  if(editIdx.vendas!==null)db.vendas[editIdx.vendas]=v;else db.vendas.push(v);
+  salvarDadosUsuario();renderVendas();closeModal('modal-venda');
+  document.querySelectorAll('#modal-venda .input-field').forEach(el=>el.tagName==='SELECT'?el.selectedIndex=0:el.value='');
+}
+function renderVendas(){
+  const tb=document.getElementById('tb-vendas');
+  if(!db.vendas.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--slate);padding:32px">Nenhuma venda.</td></tr>';return;}
+  tb.innerHTML=db.vendas.map((v,i)=>`<tr>
+    <td style="color:var(--white);font-weight:500">${v.comp}</td><td>${v.end}</td><td>${money(v.valor)}</td>
+    <td style="color:var(--green);font-weight:600">${money(v.valorComis)}</td><td>${badge(v.status)}</td>
+    <td><div class="td-actions"><button class="btn-edit" onclick="editarVenda(${i})">Editar</button><button class="btn-delete" onclick="excluirVenda(${i})">Excluir</button></div></td>
+  </tr>`).join('');
+}
+function editarVenda(i){
+  const v=db.vendas[i];editIdx.vendas=i;
+  sv('v-comp',v.comp);sv('v-ccomp',v.ccomp);sv('v-end',v.end);sv('v-valor',v.valor);
+  sv('v-sinal',v.sinal);sv('v-pgto',v.pgto);sv('v-comis',v.comis);sv('v-itbi',v.itbi);
+  sv('v-escrit',v.escrit);sv('v-status',v.status);sv('v-crec',v.crec);
+  document.getElementById('modal-vd-title').textContent='EDITAR VENDA';openModal('modal-venda');
+}
+function excluirVenda(i){confirmar('Excluir esta venda?',()=>{db.vendas.splice(i,1);salvarDadosUsuario();renderVendas();});}
+
+// ── ALUGUEL ──
+function toggleFiador(){document.getElementById('bloco-fiador').style.display=gv('al-fiador-needed')==='sim'?'block':'none';}
+function salvarAluguel(){
+  const end=gv('al-end').trim();if(!end){alert('Informe o endereço');return;}
+  const temFiador=gv('al-fiador-needed')==='sim';
+  const al={id:Date.now(),end,valor:gv('al-valor'),venc:gv('al-venc'),inicio:gv('al-inicio'),vcontrato:gv('al-vcontrato'),pgto:gv('al-pgto'),status:gv('al-status'),inq:gv('al-inq'),cpf:gv('al-cpf'),rg:gv('al-rg'),ecivil:gv('al-ecivil'),cinq:gv('al-cinq'),email:gv('al-email'),prof:gv('al-prof'),salario:gv('al-salario'),spc:gv('al-spc'),conjuge:gv('al-conjuge'),temFiador,
+    fiador:temFiador?{nome:gv('al-fnome'),cpf:gv('al-fcpf'),rg:gv('al-frg'),tel:gv('al-ftel'),prof:gv('al-fprof'),salario:gv('al-fsalario'),imovel:gv('al-fimovel'),spc:gv('al-fspc')}:null,docs:{}};
+  if(editIdx.alugueis!==null){al.docs=db.alugueis[editIdx.alugueis].docs;db.alugueis[editIdx.alugueis]=al;}else db.alugueis.push(al);
+  salvarDadosUsuario();renderAlugueis();closeModal('modal-aluguel');
+  document.querySelectorAll('#modal-aluguel .input-field').forEach(el=>el.tagName==='SELECT'?el.selectedIndex=0:el.value='');
+  document.getElementById('bloco-fiador').style.display='none';
+}
+function renderAlugueis(){
+  const tb=document.getElementById('tb-alugueis');
+  if(!db.alugueis.length){tb.innerHTML='<tr><td colspan="7" style="text-align:center;color:var(--slate);padding:32px">Nenhum contrato.</td></tr>';return;}
+  tb.innerHTML=db.alugueis.map((al,i)=>`<tr>
+    <td style="color:var(--white);font-weight:500">${al.end}</td><td>${al.inq||'—'}</td><td>${money(al.valor)}</td>
+    <td>Dia ${al.venc||'—'}</td><td>${badge(al.pgto)}</td><td>${badge(al.status)}</td>
+    <td><div class="td-actions"><button class="btn-edit" onclick="editarAluguel(${i})">Editar</button><button class="btn-delete" onclick="excluirAluguel(${i})">Excluir</button></div></td>
+  </tr>`).join('');
+}
+function editarAluguel(i){
+  const al=db.alugueis[i];editIdx.alugueis=i;
+  sv('al-end',al.end);sv('al-valor',al.valor);sv('al-venc',al.venc);sv('al-inicio',al.inicio);
+  sv('al-vcontrato',al.vcontrato);sv('al-pgto',al.pgto);sv('al-status',al.status);
+  sv('al-inq',al.inq);sv('al-cpf',al.cpf);sv('al-rg',al.rg);sv('al-ecivil',al.ecivil);
+  sv('al-cinq',al.cinq);sv('al-email',al.email);sv('al-prof',al.prof);sv('al-salario',al.salario);sv('al-spc',al.spc);
+  document.getElementById('modal-al-title').textContent='EDITAR CONTRATO';openModal('modal-aluguel');
+}
+function excluirAluguel(i){confirmar('Excluir este contrato?',()=>{db.alugueis.splice(i,1);salvarDadosUsuario();renderAlugueis();});}
+
+// ── FINANCEIRO ──
+function salvarEntrada(){
+  const desc=gv('e-desc').trim(),valor=Number(gv('e-valor'))||0;
+  if(!desc||!valor){alert('Preencha descrição e valor');return;}
+  db.entradas.push({id:Date.now(),desc,tipo:gv('e-tipo'),valor,data:gv('e-data')});
+  salvarDadosUsuario();renderFinanceiro();closeModal('modal-entrada');
+  ['e-desc','e-valor','e-data'].forEach(id=>sv(id,''));
+}
+function salvarSaida(){
+  const desc=gv('s-desc').trim(),valor=Number(gv('s-valor'))||0;
+  if(!desc||!valor){alert('Preencha descrição e valor');return;}
+  db.saidas.push({id:Date.now(),desc,tipo:gv('s-tipo'),valor,data:gv('s-data')});
+  salvarDadosUsuario();renderFinanceiro();closeModal('modal-saida');
+  ['s-desc','s-valor','s-data'].forEach(id=>sv(id,''));
+}
+function renderFinanceiro(){
+  const tE=db.entradas.reduce((a,e)=>a+e.valor,0),tS=db.saidas.reduce((a,s)=>a+s.valor,0);
+  document.getElementById('total-entradas').textContent=money(tE);
+  document.getElementById('total-saidas').textContent=money(tS);
+  document.getElementById('saldo-total').textContent=money(tE-tS);
+  const le=document.getElementById('lista-entradas');
+  le.innerHTML=db.entradas.length?db.entradas.map((e,i)=>`<div class="fin-row"><span class="fin-row-label">${e.desc}<span style="color:var(--slate);font-size:11px;margin-left:8px">${e.data||''}</span></span><span class="fin-row-val green">+${money(e.valor)}</span><div class="fin-row-actions"><button class="btn-delete" style="font-size:10px;padding:3px 8px" onclick="excluirEntrada(${i})">✕</button></div></div>`).join(''):'<div style="padding:24px;text-align:center;color:var(--slate);font-size:13px">Nenhuma entrada</div>';
+  const ls=document.getElementById('lista-saidas');
+  ls.innerHTML=db.saidas.length?db.saidas.map((s,i)=>`<div class="fin-row"><span class="fin-row-label">${s.desc}<span style="color:var(--slate);font-size:11px;margin-left:8px">${s.data||''}</span></span><span class="fin-row-val red">-${money(s.valor)}</span><div class="fin-row-actions"><button class="btn-delete" style="font-size:10px;padding:3px 8px" onclick="excluirSaida(${i})">✕</button></div></div>`).join(''):'<div style="padding:24px;text-align:center;color:var(--slate);font-size:13px">Nenhuma saída</div>';
+}
+function excluirEntrada(i){confirmar('Excluir esta entrada?',()=>{db.entradas.splice(i,1);salvarDadosUsuario();renderFinanceiro();});}
+function excluirSaida(i){confirmar('Excluir esta saída?',()=>{db.saidas.splice(i,1);salvarDadosUsuario();renderFinanceiro();});}
+
+// ── DASHBOARD ──
+function updateDashboard(){
+  document.getElementById('d-vendas').textContent=db.vendas.filter(v=>v.status==='Concluída').length;
+  document.getElementById('d-imoveis').textContent=db.imoveis.length;
+  document.getElementById('d-clientes').textContent=db.clientes.filter(c=>['Em contato','Visitou','Proposta'].includes(c.status)).length;
+  document.getElementById('d-alugueis').textContent=db.alugueis.filter(a=>a.status==='Ativo').length;
+  const cR=db.vendas.filter(v=>v.crec==='Sim').reduce((a,v)=>a+v.valorComis,0);
+  const cP=db.vendas.filter(v=>v.crec==='Não').reduce((a,v)=>a+v.valorComis,0);
+  const tE=db.entradas.reduce((a,e)=>a+e.valor,0),tS=db.saidas.reduce((a,s)=>a+s.valor,0);
+  document.getElementById('d-comissoes').textContent=money(cR);
+  document.getElementById('d-pendentes').textContent=money(cP);
+  document.getElementById('d-saldo').textContent=money(tE-tS);
+}
+
+// ── IMPRESSÃO ──
+function imprimirPagina(){
+  // Salva antes de imprimir
+  salvarDadosUsuario();
+  // Pega o título da página atual
+  const titulo=document.getElementById('topbar-title').textContent;
+  const sub=document.getElementById('topbar-sub').textContent;
+  // Coleta o conteúdo visível da página atual
+  const paginaAtiva=document.querySelector('.page.active');
+  if(!paginaAtiva){window.print();return;}
+  const conteudo=paginaAtiva.innerHTML;
+  const janela=window.open('','_blank','width=900,height=700');
+  janela.document.write(`
+    <!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <title>SGI Pro — ${titulo}</title>
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box;}
+      body{font-family:Arial,sans-serif;background:#fff;color:#111;padding:30px;}
+      h1{font-size:22px;font-weight:700;margin-bottom:4px;color:#0A1628;}
+      h2{font-size:14px;color:#666;margin-bottom:24px;font-weight:400;}
+      .print-header{border-bottom:3px solid #F59E0B;padding-bottom:16px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;}
+      .logo-print{font-size:20px;font-weight:900;letter-spacing:3px;color:#0A1628;}
+      .logo-print span{color:#F59E0B;}
+      table{width:100%;border-collapse:collapse;margin-bottom:20px;font-size:12px;}
+      th{background:#0A1628;color:#fff;padding:10px 12px;text-align:left;font-size:10px;letter-spacing:1px;text-transform:uppercase;}
+      td{padding:10px 12px;border-bottom:1px solid #eee;color:#333;}
+      tr:nth-child(even) td{background:#f9f9f9;}
+      .status{display:inline-block;font-size:9px;font-weight:700;padding:3px 8px;border-radius:20px;letter-spacing:1px;text-transform:uppercase;}
+      .detail-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;}
+      .detail-item{border:1px solid #eee;border-radius:8px;padding:12px;}
+      .detail-item-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:4px;}
+      .detail-item-val{font-size:13px;font-weight:600;color:#111;}
+      .section-head{margin-bottom:16px;}
+      .section-title{font-size:22px;font-weight:900;letter-spacing:2px;color:#0A1628;}
+      .btn-add,.btn-back,.btn-edit,.btn-delete,.btn-add,.doc-upload,.tabs,.td-actions{display:none!important;}
+      .fin-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee;font-size:12px;}
+      .fin-block-head{display:flex;gap:8px;align-items:center;padding:10px 0;font-weight:700;font-size:13px;}
+      .saldo-card{background:#f0fdf4;border:2px solid #10B981;border-radius:12px;padding:20px;text-align:center;margin-bottom:20px;}
+      .saldo-label{font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#10B981;margin-bottom:8px;}
+      .saldo-value{font-size:32px;font-weight:900;color:#111;}
+      .stat-card{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:16px;break-inside:avoid;}
+      .stat-label{font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#888;margin-bottom:8px;}
+      .stat-value{font-size:28px;font-weight:900;color:#0A1628;}
+      .cards-4,.cards-3{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px;}
+      .ck-section{border:1px solid #eee;border-radius:8px;overflow:hidden;margin-bottom:12px;}
+      .ck-header{background:#f8fafc;padding:12px 16px;display:flex;align-items:center;gap:10px;border-bottom:1px solid #eee;}
+      .ck-title{font-size:13px;font-weight:700;}
+      .ck-progress{margin-left:auto;font-size:11px;color:#888;}
+      .ck-item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #eee;font-size:12px;}
+      .ck-item:last-child{border-bottom:none;}
+      .ck-box{width:16px;height:16px;border-radius:4px;border:1.5px solid #ccc;flex-shrink:0;}
+      .ck-box.checked{background:#10B981;border-color:#10B981;}
+      .ck-box.checked::after{content:'✓';font-size:10px;color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;}
+      .ck-item.done .ck-text{text-decoration:line-through;color:#999;}
+      .tab-content{display:none!important;}
+      .tab-content.active{display:block!important;}
+      .nav-card,.home-hero,.nav-cards,.modal-overlay{display:none!important;}
+      .table-wrap{border:1px solid #eee;border-radius:8px;overflow:hidden;}
+      .table-head{padding:14px 16px;border-bottom:1px solid #eee;font-weight:700;}
+      @media print{body{padding:15px;}@page{margin:1cm;}}
+      .print-footer{margin-top:40px;padding-top:16px;border-top:1px solid #eee;font-size:10px;color:#999;display:flex;justify-content:space-between;}
+    </style></head><body>
+    <div class="print-header">
+      <div><div class="logo-print">SGI <span>PRO</span></div><div style="font-size:10px;color:#888;letter-spacing:2px;text-transform:uppercase">Sistema de Gestão Imobiliária</div></div>
+      <div style="text-align:right"><div style="font-size:16px;font-weight:700;color:#0A1628">${titulo}</div><div style="font-size:12px;color:#888">${sub}</div></div>
+    </div>
+    ${conteudo}
+    <div class="print-footer">
+      <span>SGI Pro — ${usuarioAtual?.nome||''}</span>
+      <span>Impresso em ${new Date().toLocaleDateString('pt-BR')} às ${new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</span>
+    </div>
+    <script>window.onload=()=>{setTimeout(()=>{window.print();},500);}<\/script>
+    </body></html>`);
+  janela.document.close();
+}
+
+// ── AUTO-SAVE a cada 30 segundos ──
+setInterval(()=>{if(usuarioAtual)salvarDadosUsuario();},30000);
+
+// ── SALVAR ao fechar/recarregar a aba ──
+window.addEventListener('beforeunload',()=>{if(usuarioAtual)salvarDadosUsuario();});
+</script>
+</body>
+</html>
